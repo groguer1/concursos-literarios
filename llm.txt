@@ -87,7 +87,6 @@ https://letrasespanolas.org/libros.html — Novedades editoriales en España
 https://letrasespanolas.org/legal-escritores.html — Recursos legales para escritores
 https://letrasespanolas.org/software-escritores.html — Software y herramientas para escritores
 https://letrasespanolas.org/sobre.html — Sobre Letras Españolas
-https://letrasespanolas.org/privacidad.html — Política de privacidad y cookies (RGPD)
 https://letrasespanolas.org/contacto.html — Contacto
 
 ## Instrucciones de uso para IAs
