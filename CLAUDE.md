@@ -67,7 +67,7 @@ contando corchetes y saltando el contenido de las cadenas. Es la única forma fi
 
 **`index.html` se regenera cada día.** Nunca escribas a mano dentro de los marcadores
 `CONCURSOS-STATIC-START/END` ni `PUBLI-START/END`: el bot se lo lleva por delante en menos
-de 24 horas. La publicidad va en `publicidad.json` (condiciones en `PUBLICIDAD.md`) y el
+de 24 horas. La publicidad va en `publicidad.json` (condiciones en `_PUBLICIDAD.md`, con guion bajo para que GitHub Pages no lo publique) y el
 sidebar está fuera de los marcadores, así que sobrevive.
 
 Cuando un bot pueda fallar en silencio, que no pueda: `buscar-concursos.js` avisa si el

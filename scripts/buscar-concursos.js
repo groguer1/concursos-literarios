@@ -571,7 +571,7 @@ function buildStaticCardsHTML(arr) {
   }).join('');
 }
 
-/* PUBLICIDAD (tarifas y condiciones en PUBLICIDAD.md). El bloque destacado NO puede
+/* PUBLICIDAD (tarifas y condiciones en _PUBLICIDAD.md). El bloque destacado NO puede
    escribirse a mano en index.html: este script reescribe el fichero entero cada dia a
    las 06:00 y se lo llevaria por delante. Vive en publicidad.json y CADUCA SOLO al
    pasar su fecha "hasta", igual que los concursos fijos, para que no siga publicado un
@@ -599,7 +599,7 @@ function leerPublicidad() {
 
 /* El rotulo "Publicidad" y el rel="sponsored nofollow noopener" NO son opcionales:
    el primero lo exige la LSSI-CE art. 20 y el segundo evita que Google lo lea como
-   venta de enlaces, que penaliza la web entera. Ver PUBLICIDAD.md, punto 4. */
+   venta de enlaces, que penaliza la web entera. Ver _PUBLICIDAD.md, punto 4. */
 function buildPublicidadHTML(p) {
   const url = escapeHtml(p.url);
   const img = p.imagen
