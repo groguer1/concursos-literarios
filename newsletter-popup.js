@@ -1,11 +1,11 @@
 // newsletter-popup.js — popup de suscripción Brevo para letrasespanolas.org
-// Copiado del de davidmateos.com (15/08/2026) y adaptado al nicho: aquí lo que se
+// Aquí lo que se
 // promete NO son novedades de un autor, sino el aviso de convocatorias abiertas.
 //
 // Se muestra una vez a los 18 s o al 55 % de scroll; si se cierra, no vuelve a
 // aparecer en 30 días; si el usuario se suscribe, no vuelve a aparecer nunca.
 //
-// ⚠️ NO SE ENVÍA CON mode:'no-cors'. Así estaba el de davidmateos y escondió
+// ⚠️ NO SE ENVÍA CON mode:'no-cors'. Así estaba otro popup y escondió
 // durante un mes que ningún alta llegaba: la respuesta es ilegible y el código
 // daba la bienvenida igual. Brevo permite CORS desde este dominio, así que se lee
 // la respuesta y solo se confirma con success:true. Si un formulario no puede
@@ -18,10 +18,10 @@
   var KEY = 'leNewsletterPopup';
 
   /* Formulario de Brevo de la lista «Letras Españolas — Avisos de convocatorias»,
-     creado por David el 19/08/2026 con doble confirmación activada.
+     creado el 19/08/2026 con doble confirmación activada.
      Es la URL EXACTA del atributo action del propio formulario, «==» incluidos y con
      el tramo /v2/ que Brevo usa en los formularios nuevos: NO es el mismo formato que
-     el de davidmateos (/serve/ sin v2 y sin «=='), así que no se copia de allí.
+     el de otros formularios (/serve/ sin v2 y sin «=='), así que no se copia de allí.
      Si algún día se cambia la lista, se toca esta línea y nada más: suscribete.html
      consume esta misma constante a través de window.LE_NEWSLETTER.
      Si se deja vacía, el popup no se muestra y el formulario avisa de que la

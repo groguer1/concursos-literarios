@@ -237,7 +237,7 @@ footer a{text-decoration:underline}
     }
     boton.disabled = true; boton.textContent = 'Enviando…';
     /* Solo se da por buena el alta si Brevo confirma success:true. Antes esto
-       era .then(hecho).catch(hecho), que es como el popup de davidmateos estuvo
+       era .then(hecho).catch(hecho), que es como otro popup estuvo
        un mes diciendo «bienvenido» sin dar de alta a nadie. */
     api.suscribir(email).then(function () {
       f.reset();
