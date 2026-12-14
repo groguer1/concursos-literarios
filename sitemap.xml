@@ -4,7 +4,7 @@
   <!-- Página principal -->
   <url>
     <loc>https://letrasespanolas.org/</loc>
-    <lastmod>2026-08-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -12,31 +12,31 @@
     <loc>https://letrasespanolas.org/concursos-relato-corto.html</loc>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-07-27</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://letrasespanolas.org/concursos-novela.html</loc>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://letrasespanolas.org/concursos-ensayo.html</loc>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-10-21</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://letrasespanolas.org/concursos-microrrelatos.html</loc>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://letrasespanolas.org/concursos-teatro.html</loc>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-10-22</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://letrasespanolas.org/premios-poesia-joven.html</loc>
@@ -60,7 +60,7 @@
     <loc>https://letrasespanolas.org/concursos-poesia.html</loc>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-07-27</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
 
   <!-- Directorios principales -->

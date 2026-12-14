@@ -9,12 +9,12 @@
 <meta name="theme-color" content="#f5f2eb">
     <link rel="canonical" href="https://letrasespanolas.org/">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Concursos Literarios en España 2026 | Letras Españolas</title>
+<title>Concursos literarios España 2026 y 2027 | Letras Españolas</title>
 <meta name="google-site-verification" content="yIGT3ZQujBl7hF7lcUu2BQr7d1MGXeIMDnXAu7GFFTM">
-<meta name="description" content="Directorio de concursos literarios activos en España 2026, actualizado a diario. Además: editoriales que aceptan manuscritos, agentes literarios y revistas.">
+<meta name="description" content="Directorio de concursos literarios abiertos en España, con plazos de 2026 y 2027, actualizado a diario. Además: editoriales que aceptan manuscritos, agentes literarios y revistas.">
  <!-- Open Graph -->
- <meta property="og:title" content="Concursos Literarios España 2026 | Letras Españolas">
- <meta property="og:description" content="Directorio de concursos literarios activos en España 2026. Editoriales, agentes, revistas y artículos para escritores. Actualizado diariamente.">
+ <meta property="og:title" content="Concursos literarios España 2026 y 2027 | Letras Españolas">
+ <meta property="og:description" content="Directorio de concursos literarios abiertos en España, con plazos de 2026 y 2027. Editoriales, agentes, revistas y artículos para escritores. Actualizado diariamente.">
  <meta property="og:type" content="website">
  <meta property="og:url" content="https://letrasespanolas.org/">
  <meta property="og:site_name" content="Letras Españolas">
@@ -24,8 +24,8 @@
  <meta property="og:locale" content="es_ES">
  <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://letrasespanolas.org/og-image.png">
- <meta name="twitter:title" content="Concursos Literarios España 2026 | Letras Españolas">
- <meta name="twitter:description" content="Directorio de concursos literarios activos en España 2026. Editoriales, agentes y artículos para escritores.">
+ <meta name="twitter:title" content="Concursos literarios España 2026 y 2027 | Letras Españolas">
+ <meta name="twitter:description" content="Directorio de concursos literarios abiertos en España, con plazos de 2026 y 2027. Editoriales, agentes y artículos para escritores.">
  <!-- Schema WebSite -->
  <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"WebSite","name":"Letras Españolas","url":"https://letrasespanolas.org","description":"Recursos para escritores de España: concursos literarios, editoriales, agentes y artículos.","inLanguage":"es","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://letrasespanolas.org/buscador.html?q={search_term_string}"},"query-input":"required name=search_term_string"}}
@@ -750,11 +750,11 @@ async function init(){
 
 // Metadatos y filtro por categoría según parámetro URL
 const META_CATEGORIAS = {
-  poesia:   { filtro:'poesia',   title:'Concursos de Poesía en España 2026 — Letras Españolas', desc:'Convocatorias de concursos de poesía en España abiertas ahora. Actualizadas diariamente con fechas límite, premios y bases.' },
-  relato:   { filtro:'relato',   title:'Concursos de Relato Corto en España 2026 — Letras Españolas', desc:'Concursos de relato corto y cuento en España activos ahora. Fechas límite, premios y bases actualizadas a diario.' },
-  novela:   { filtro:'novela',   title:'Concursos de Novela en España 2026 — Letras Españolas', desc:'Premios y concursos de novela en España convocados ahora. Dotaciones, requisitos y fechas de cierre.' },
-  infantil: { filtro:'infantil', title:'Concursos de Literatura Infantil en España 2026 — Letras Españolas', desc:'Concursos de literatura infantil y juvenil en España. Convocatorias activas con fechas límite y bases.' },
-  teatro:   { filtro:'teatro',   title:'Concursos de Teatro en España 2026 — Letras Españolas', desc:'Convocatorias de dramaturgia y teatro en España abiertas ahora. Premios, fechas y bases actualizadas.' },
+  poesia:   { filtro:'poesia',   title:'Concursos de Poesía en España 2026 y 2027 — Letras Españolas', desc:'Convocatorias de concursos de poesía en España abiertas ahora. Actualizadas diariamente con fechas límite, premios y bases.' },
+  relato:   { filtro:'relato',   title:'Concursos de Relato Corto en España 2026 y 2027 — Letras Españolas', desc:'Concursos de relato corto y cuento en España activos ahora. Fechas límite, premios y bases actualizadas a diario.' },
+  novela:   { filtro:'novela',   title:'Concursos de Novela en España 2026 y 2027 — Letras Españolas', desc:'Premios y concursos de novela en España convocados ahora. Dotaciones, requisitos y fechas de cierre.' },
+  infantil: { filtro:'infantil', title:'Concursos de Literatura Infantil en España 2026 y 2027 — Letras Españolas', desc:'Concursos de literatura infantil y juvenil en España. Convocatorias activas con fechas límite y bases.' },
+  teatro:   { filtro:'teatro',   title:'Concursos de Teatro en España 2026 y 2027 — Letras Españolas', desc:'Convocatorias de dramaturgia y teatro en España abiertas ahora. Premios, fechas y bases actualizadas.' },
 };
 
 function aplicarParametroCategoria(){
