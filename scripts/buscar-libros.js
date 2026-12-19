@@ -173,6 +173,14 @@ function enlaceAfiliado(urlFicha) {
          '&ued=' + encodeURIComponent(urlFicha);
 }
 
+// Segundo botón, Amazon [19/12/2026, pedido por David]: búsqueda por ISBN en libros, con
+// el tag de la cuenta. No se lee Amazon (sus normas lo prohíben): el enlace se construye
+// con el ISBN, que ya sale de la portada de CEGAL. Si no hay ISBN, no hay botón.
+const AMAZON_TAG = 'letrasespanol-21';
+function enlaceAmazon(isbn) {
+  return 'https://www.amazon.es/s?k=' + isbn + '&i=stripbooks&tag=' + AMAZON_TAG;
+}
+
 function escHtml(s) {
 return String(s == null ? '' : s)
 .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -213,6 +221,7 @@ coverBlock + '\n' +
 '<div class="book-editorial">' + escHtml(l.editorial) + ' · ' + escHtml(l.fecha) + '</div>\n' +
 '<div class="book-genre">' + escHtml(l.genero) + '</div>\n' +
 botón + '\n' +
+(isbn ? '<a class="book-search-btn book-amazon-btn" href="' + escHtml(enlaceAmazon(isbn)) + '" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>\n' : '') +
 '</div>\n' +
 '</div>';
 }).join('\n');
