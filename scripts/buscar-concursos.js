@@ -1,5 +1,6 @@
 const fs = require('fs');
 const https = require('https');
+const { buscarBDNS, podarVistos, yaEsta } = require('./lib/bdns');
 
 const ANTHROPIC_KEY = process.env.ANTHROPIC_KEY;
 
@@ -620,6 +621,19 @@ function buildPublicidadHTML(p) {
     '</span></a></aside>';
 }
 
+/* LA CITA DE LAS FUENTES (21/12/2026). escritores.org pide que se cite la fuente, y el
+   aviso legal de la BDNS exige citar a la IGAE y la fecha de actualizacion. El texto vive
+   en el HTML entre FUENTES-START/END (fuera de los bloques que se reescriben), y aqui
+   solo se pone al dia la fecha. Si alguien borra los marcadores, se avisa en el log. */
+function fechaHoyES() {
+  return new Date().toLocaleDateString('es-ES', { timeZone: 'Europe/Madrid', day: '2-digit', month: '2-digit', year: 'numeric' });
+}
+function actualizarFuentes(html, archivo) {
+  const rx = /(<!-- FUENTES-START -->[\s\S]*?Listado actualizado el )\d{2}\/\d{2}\/\d{4}/;
+  if (!rx.test(html)) { console.warn('AVISO: ' + archivo + ' no tiene la cita de fuentes (FUENTES-START): hay que reponerla'); return html; }
+  return html.replace(rx, '$1' + fechaHoyES());
+}
+
 async function main() {
   console.log('Iniciando busqueda de concursos...');
   if (!ANTHROPIC_KEY) { console.error('ANTHROPIC_KEY no configurado'); process.exit(1); }
@@ -673,6 +687,23 @@ async function main() {
      texto ya limpio—, asi que sirven para distinguir 'hoy no hay nada nuevo' de 'esta
      fuente ha dejado de leerse'. */
   const enlacesPorFuente = {};
+  /* LA BDNS VA PRIMERO (21/12/2026, ver scripts/lib/bdns.js). No usa el modelo, asi que
+     no cuesta tokens, y va antes que las fuentes con IA para que un dia lento de estas no
+     la deje sin tiempo bajo el tope global. Se queda con un minuto como mucho: lo que no
+     quepa se pide al dia siguiente. Un fallo aqui no para nada: las otras fuentes siguen. */
+  let deBdns = [];
+  porFuente['bdns'] = 0;
+  try {
+    let vistos = {};
+    try { vistos = JSON.parse(fs.readFileSync('bdns-vistos.json', 'utf8')); }
+    catch (e) { if (e.code !== 'ENOENT') console.warn('No se ha podido leer bdns-vistos.json (' + e.message + '): se empieza de cero'); }
+    deBdns = await buscarBDNS({ vistos, limiteMs: 60000 });
+    fs.writeFileSync('bdns-vistos.json', JSON.stringify(podarVistos(vistos)), 'utf8');
+    porFuente['bdns'] = deBdns.length;
+  } catch (e) {
+    console.error('Error con la BDNS: ' + e.message);
+  }
+
   for (const f of fuentes) {
     porFuente[f.nombre] = 0;
     try {
@@ -721,6 +752,17 @@ async function main() {
   /* Si una fuente ha dejado de leerse, en incremental hay que decirlo Y reprocesar todo:
      lo conservado seguiria publicandose y ocultaria el problema. Forzar el barrido
      completo cuesta una llamada cara ese dia y evita una web congelada varios. */
+  /* Los de la BDNS que ya trae otra fuente se quitan aqui: el titulo es distinto y la
+     fusion por titulo no los veria. Gana la otra fuente, que suele traer el premio
+     concreto y no solo la dotacion total. */
+  if (deBdns.length) {
+    const otros = todos.concat(guardados.filter(g => g.origen !== 'bdns'));
+    const propios = deBdns.filter(c => !yaEsta(c, otros));
+    console.log('De la BDNS: ' + deBdns.length + ' en plazo, ' + (deBdns.length - propios.length) +
+                ' ya los traia otra fuente, se añaden ' + propios.length);
+    todos = todos.concat(propios);
+  }
+
   const mudas = fuentesMudas(enlacesPorFuente);
   if (mudas.length) {
     console.warn('AVISO: estas fuentes traen menos de ' + MIN_ENLACES + ' enlaces visibles, ' +
@@ -856,6 +898,7 @@ async function main() {
     console.warn('No se encontraron los marcadores PUBLI-START/END en index.html; se omite el bloque de publicidad');
   }
 
+  htmlFinal = actualizarFuentes(htmlFinal, 'index.html');
   fs.writeFileSync('index.html', htmlFinal, 'utf8');
 
   /* LAS PAGINAS POR CATEGORIA. Servian su lista escrita a mano, y nadie la actualizaba:
@@ -890,6 +933,7 @@ async function main() {
       hp = hp.replace(rx, '<!-- ' + pg.marca + '-STATIC-START -->' + buildRelatoHTML(sel) + '<!-- ' + pg.marca + '-STATIC-END -->');
       hp = hp.replace(new RegExp('<span id="' + pg.contador + '">[^<]*</span>'),
                       '<span id="' + pg.contador + '">' + sel.length + '</span>');
+      hp = actualizarFuentes(hp, pg.archivo);
       fs.writeFileSync(pg.archivo, hp, 'utf8');
       console.log(pg.archivo + ': ' + sel.length + ' convocatorias escritas en el HTML');
     } catch (e) {
