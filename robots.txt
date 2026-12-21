@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+# Copias de bases que nos mandan los organizadores: son para descargar, no para Google (duplican el PDF del convocante)
+Disallow: /bases/
 
 
 Sitemap: https://letrasespanolas.org/sitemap.xml
