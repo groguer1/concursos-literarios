@@ -729,7 +729,7 @@ async function init(){
     setTimeout(()=>{ if(concursosSheets.length>0){ mezclarConcursosSheets(); } },2000);
     renderAll();
     const age=getCacheAge();
-    setStatus(false,`${concursos.length} concursos · Actualizado hace ${age}h`);
+    setStatus(false,`${enPlazo().length} concursos · Actualizado hace ${age}h`);
     if(age>12) buscarEnFondo();
   }else{
     concursos=[...CONCURSOS_BASE];renderAll();
@@ -739,7 +739,7 @@ async function init(){
       concursos=desdeJSON;
       setCache(desdeJSON);
       renderAll();
-      setStatus(false,`${concursos.length} concursos · Actualizado hoy`);
+      setStatus(false,`${enPlazo().length} concursos · Actualizado hoy`);
     } else {
       buscarEnFondo();
     }
@@ -788,7 +788,7 @@ function mezclarConcursosSheets(){
   if(nuevos.length>0){
     concursos = [...nuevos, ...concursos];
     renderAll();
-    setStatus(false,`${concursos.length} concursos · Incluidos ${nuevos.length} de tu hoja de cálculo`);
+    setStatus(false,`${enPlazo().length} concursos · Incluidos ${nuevos.length} de tu hoja de cálculo`);
   }
 }
 
@@ -806,7 +806,7 @@ async function buscarEnFondo(){
       if(contents) html+='\nFUENTE: '+url+'\n'+contents.substring(0,8000);
     }catch(e){ console.warn(e); }
   }
-  if(!html){ setStatus(false,`${concursos.length} concursos · Sin conexión`); return; }
+  if(!html){ setStatus(false,`${enPlazo().length} concursos · Sin conexión`); return; }
   try{
     const res=await fetch(PROXY_URL,{
       method:'POST',
@@ -827,7 +827,7 @@ ${html}`}]
     const m=data.content[0].text.match(/\[[\s\S]*\]/);
     if(!m)throw new Error('Sin JSON');
     const nuevos=JSON.parse(m[0]);
-    if(!nuevos.length){ setStatus(false,`${concursos.length} concursos · Actualizado`); return; }
+    if(!nuevos.length){ setStatus(false,`${enPlazo().length} concursos · Actualizado`); return; }
     setCache(nuevos);
     const hayNuevos=nuevos.length!==concursos.length||nuevos.some(n=>!concursos.find(c=>c.titulo===n.titulo));
     if(hayNuevos){
@@ -840,7 +840,7 @@ ${html}`}]
     }
   }catch(e){
     console.error(e);
-    setStatus(false,`${concursos.length} concursos · Actualizado hoy`);
+    setStatus(false,`${enPlazo().length} concursos · Actualizado hoy`);
   }
 }
 
@@ -848,7 +848,7 @@ function aplicarNuevos(){
   if(!nuevosConcursos.length)return;
   concursos=nuevosConcursos;nuevosConcursos=[];
   document.getElementById('update-banner').classList.remove('visible');
-  setStatus(false,`${concursos.length} concursos · Actualizado ahora`);
+  setStatus(false,`${enPlazo().length} concursos · Actualizado ahora`);
   renderAll();
 }
 
@@ -859,9 +859,12 @@ function diasHasta(f){if(!f)return 999;try{const p=f.split('/');if(p.length!==3)
 
 function renderAll(){renderCards();renderStats();renderSidebar();injectSchemas(concursos);}
 
+// Un solo recuento para toda la portada: los concursos que se ven en la lista.
+const LIMITE_DIAS=120;
+function enPlazo(){return concursos.filter(c=>{const x=diasHasta(c.fecha_limite);return x>0&&x<=LIMITE_DIAS;});}
+
 function renderCards(){
   const q=document.getElementById('search').value.toLowerCase();
-  const LIMITE_DIAS=120;
   const lista=concursos
     .filter(c=>{
       const dias=diasHasta(c.fecha_limite);
@@ -892,7 +895,7 @@ function renderCards(){
 }
 
 function renderStats(){
-  const activos=concursos.filter(c=>diasHasta(c.fecha_limite)>0&&diasHasta(c.fecha_limite)<=61);
+  const activos=enPlazo();
   document.getElementById('total-count').textContent=activos.length;
   document.getElementById('nuevos-count').textContent=activos.filter(c=>c.nuevo).length;
   const t=activos.reduce((s,c)=>{const m=(c.premio||'').match(/[\d.]+/);return s+(m?parseFloat(m[0].replace('.','')): 0);},0);

@@ -388,6 +388,8 @@ async function cargarDatos(){
     console.error('Error cargando datos:', e);
     document.getElementById('cards').innerHTML = '<div class="empty"><div class="empty-icon">⚠️</div><p>Error al cargar los concursos.</p><p style="font-size:12px;margin-top:5px">Inténtalo de nuevo.</p></div>';
   }finally{
+    // Mismo criterio que la portada: solo los que siguen en plazo (hasta 120 dias).
+    todos=todos.filter(c=>{const x=d(c.fecha_limite);return x>0&&x<=120;});
     apply();
   }
 }
