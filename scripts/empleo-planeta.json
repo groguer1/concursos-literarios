@@ -1,0 +1,13 @@
+{
+ "revisado": "2026-12-26",
+ "ofertas": [
+  {"id": "131148085", "titulo": "Técnico/a editorial, área de Bolsillo", "ciudad": "Barcelona", "contrato": "Indefinido, jornada completa", "grupo": "edicion", "pide": "dos años de experiencia en el sector y nivel alto de catalán e inglés"},
+  {"id": "129850881", "titulo": "Asistente editorial en Crossbooks", "ciudad": "Barcelona", "contrato": "Indefinido, jornada completa", "grupo": "edicion", "pide": "estudios universitarios y nivel alto de inglés. La experiencia es valorable"},
+  {"id": "130200875", "titulo": "Editor/a de ficción en Temas de Hoy", "ciudad": "Barcelona", "contrato": "Indefinido, jornada completa", "grupo": "edicion", "pide": "cinco años de experiencia como editor y nivel alto de inglés"},
+  {"id": "130838415", "titulo": "Técnico/a editorial en catalán, área infantil y juvenil", "ciudad": "Barcelona", "contrato": "Temporal, jornada completa", "grupo": "edicion", "pide": "Filología Catalana o similar y nivel C2 de catalán"},
+  {"id": "129910168", "titulo": "Técnico/a editorial didáctico en catalán", "ciudad": "Alzira (Valencia)", "contrato": "Indefinido, jornada completa", "grupo": "edicion", "pide": "Filología Catalana o Humanidades, C2 de catalán con cursos de corrección, y experiencia en corrección o didáctica"},
+  {"id": "130805904", "titulo": "Prácticas de edición en Espasa", "ciudad": "Madrid", "contrato": "Beca, jornada parcial", "grupo": "practicas", "pide": "estudiar Edición, Lengua, Humanidades, Filosofía o Filología, y un curso de corrección ortotipográfica"},
+  {"id": "130838001", "titulo": "Prácticas de marketing y comunicación, área infantil y juvenil", "ciudad": "Barcelona", "contrato": "Beca, jornada parcial", "grupo": "practicas", "pide": "estudios de marketing, comunicación, edición o literatura"},
+  {"id": "130716714", "titulo": "Prácticas de comunicación editorial en Planeta", "ciudad": "Madrid", "contrato": "Beca, jornada parcial", "grupo": "practicas", "pide": "estudiar Periodismo, Publicidad o Relaciones Públicas"}
+ ]
+}

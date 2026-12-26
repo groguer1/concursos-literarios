@@ -1,0 +1,30 @@
+name: Actualizar empleo editorial
+
+on:
+  schedule:
+    - cron: '30 7 * * *'
+  workflow_dispatch:
+
+concurrency: empleo-editorial
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Leer las ofertas
+        run: node scripts/empleo-editorial.js
+      - name: Guardar cambios
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add empleo-editorial.html scripts/empleo-estado.json
+          git diff --staged --quiet || git commit -m "Actualizacion automatica del empleo editorial $(date +'%d/%m/%Y')"
+          git pull --rebase origin main
+          git push

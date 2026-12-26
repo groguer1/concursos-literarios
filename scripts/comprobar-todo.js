@@ -109,6 +109,10 @@ const PRUEBAS = [
       return (salida.trim().split('\n').pop() || '').trim();
     },
   },
+  {
+    nombre: 'La lectura y el filtro de las ofertas de empleo',
+    ejecutar: () => execFileSync('node', [path.join(RAIZ, 'scripts/pruebas/empleo-editorial.test.js')], { encoding: 'utf8' }).trim(),
+  },
 ];
 
 let fallos = 0;
