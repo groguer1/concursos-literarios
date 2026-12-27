@@ -1,6 +1,6 @@
 {
  "penguin": {
-  "fecha": "2026-12-26",
+  "fecha": "2026-12-27",
   "ofertas": [
    {
     "titulo": "Gestor/a de Producción",
@@ -27,16 +27,16 @@
     "grupo": "marketing"
    },
    {
-    "titulo": "Prácticas de Comunicación Comercial",
-    "url": "https://jobsearch.createyourowncareer.com/PRH_GRUPO/job/Madrid-Pr%C3%A1cticas-Comunicaci%C3%B3n-Comercial/1468691133/",
+    "titulo": "Prácticas de Marketing",
+    "url": "https://jobsearch.createyourowncareer.com/PRH_GRUPO/job/Madrid-Pr%C3%A1cticas-Marketing/1468561533/",
     "empresa": "Penguin Random House",
     "ciudad": "Madrid",
     "contrato": "",
     "grupo": "practicas"
    },
    {
-    "titulo": "Prácticas de Marketing",
-    "url": "https://jobsearch.createyourowncareer.com/PRH_GRUPO/job/Madrid-Pr%C3%A1cticas-Marketing/1468561533/",
+    "titulo": "Prácticas de Comunicación Comercial",
+    "url": "https://jobsearch.createyourowncareer.com/PRH_GRUPO/job/Madrid-Pr%C3%A1cticas-Comunicaci%C3%B3n-Comercial/1468691133/",
     "empresa": "Penguin Random House",
     "ciudad": "Madrid",
     "contrato": "",
@@ -85,13 +85,13 @@
   ]
  },
  "planeta": {
-  "129850881": "2026-12-26",
-  "129910168": "2026-12-26",
-  "130200875": "2026-12-26",
-  "130716714": "2026-12-26",
-  "130805904": "2026-12-26",
-  "130838001": "2026-12-26",
-  "130838415": "2026-12-26",
-  "131148085": "2026-12-26"
+  "129850881": "2026-12-27",
+  "129910168": "2026-12-27",
+  "130200875": "2026-12-27",
+  "130716714": "2026-12-27",
+  "130805904": "2026-12-27",
+  "130838001": "2026-12-27",
+  "130838415": "2026-12-27",
+  "131148085": "2026-12-27"
  }
 }
