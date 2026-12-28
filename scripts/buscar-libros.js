@@ -102,7 +102,7 @@ async function llamarIA(texto) {
 //
 // Y la ficha de la librería NO se puede construir solo con el ISBN: su URL lleva
 // además un id interno (/libro-{slug}/{isbn}/{id}), y su buscador no resuelve por
-// ISBN (comprobado el 13/08: /libros?q= ignora el parámetro y devuelve la portada
+// ISBN en /libros?q= (comprobado el 13/08: ignora el parámetro y devuelve la portada
 // de la sección). La vía que sí funciona son sus sitemaps públicos de más vendidos,
 // que traen la URL completa de cada ficha con el ISBN dentro. Son 39 ficheros .gz,
 // unos 43 MB, y se leen en streaming quedándose solo con los ISBN que interesan.
@@ -186,22 +186,19 @@ return String(s == null ? '' : s)
 .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-function jsEsc(s) {
-return String(s == null ? '' : s).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-}
-
 const NO_RESULTS_DIV = '<div class="empty" id="no-results" style="display:none;grid-column:1/-1">No se encontraron libros con esos criterios</div>';
 
 function generarTarjetas(libros, fichas) {
 return libros.map(l => {
 const isbn = isbnDesdePortada(l.portada);
 const urlFicha = isbn && fichas ? fichas.get(isbn) : null;
-// Si se ha resuelto la ficha, el botón lleva al libro concreto con el enlace de
-// afiliado. Si no, se deja el buscador de siempre: es preferible a mandar al
-// lector a la portada de una tienda que no ha pedido.
-const botón = urlFicha
-? '<a class="book-search-btn" href="' + escHtml(enlaceAfiliado(urlFicha)) + '" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>'
-: '<button class="book-search-btn" onclick="buscarEnGoogle(\'' + jsEsc(l.titulo) + '\',\'' + jsEsc(l.autor) + '\')">🔍 Buscar en Google</button>';
+// Si se ha resuelto la ficha, el botón lleva al libro concreto. Si no (novedades muy
+// recientes o calendarios que no están en sus sitemaps), a su buscador con el ISBN, que
+// desde el 28/12/2026 sí devuelve el libro exacto; sin ISBN, con título y autor.
+// Todos los botones son de afiliado: ya no se manda a nadie a Google.
+const destino = urlFicha || 'https://www.casadellibro.com/?query=' +
+  encodeURIComponent(isbn || ((l.titulo || '') + ' ' + (l.autor || '')).trim());
+const botón = '<a class="book-search-btn" href="' + escHtml(enlaceAfiliado(destino)) + '" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>';
 const searchData = ((l.titulo || '') + ' ' + (l.autor || '') + ' ' + (l.editorial || '')).toLowerCase();
 const generoAttr = (l.genero || '').toLowerCase();
 const coverBlock = l.portada
@@ -249,8 +246,8 @@ async function main() {
   if (!libros.length) { console.log('Sin libros nuevos'); process.exit(0); }
 
   // Resolver la ficha de cada libro en la librería afiliada. Si falla, el guard de
-  // resolverFichas() devuelve un mapa vacío y las tarjetas salen con el botón de
-  // siempre: nunca se queda la página sin botón.
+  // resolverFichas() devuelve un mapa vacío y las tarjetas salen con el
+  // buscador de la librería: nunca se queda la página sin botón.
   const isbns = new Set(libros.map(l => isbnDesdePortada(l.portada)).filter(Boolean));
   console.log('ISBN calculados: ' + isbns.size + ' de ' + libros.length);
   let fichas = new Map();

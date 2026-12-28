@@ -322,7 +322,7 @@ footer a:hover{color:var(--ink)}
 <div class="book-author">Isabel Díaz Ayuso</div>
 <div class="book-editorial">Editorial Planeta · 12/2026</div>
 <div class="book-genre">Ensayo</div>
-<button class="book-search-btn" onclick="buscarEnGoogle('Íntimo','Isabel Díaz Ayuso')">🔍 Buscar en Google</button>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-intimo%2F9788408331254%2F18853711" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
 <a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788408331254&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
 </div>
 </div>
@@ -373,7 +373,7 @@ footer a:hover{color:var(--ink)}
 <div class="book-author">VV.</div>
 <div class="book-editorial">Ediciones Mensajero, S.A. · 12/2026</div>
 <div class="book-genre">Otro</div>
-<button class="book-search-btn" onclick="buscarEnGoogle('Taco Calendario del Corazón de Jesús - Clásico - 2027','VV.')">🔍 Buscar en Google</button>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2F%3Fquery%3D9788427150553" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
 <a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788427150553&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
 </div>
 </div>
@@ -540,11 +540,6 @@ function setGenero(genero, btn) {
   document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   filtrarLibros();
-}
-
-function buscarEnGoogle(titulo, autor) {
-  const query = encodeURIComponent(titulo + ' ' + autor + ' comprar libro');
-  window.open('https://www.google.com/search?q=' + query, '_blank');
 }
 
 function filtrarLibros() {
