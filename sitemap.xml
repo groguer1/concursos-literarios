@@ -4,7 +4,7 @@
   <!-- Página principal -->
   <url>
     <loc>https://letrasespanolas.org/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -12,61 +12,61 @@
     <loc>https://letrasespanolas.org/concursos-relato-corto.html</loc>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://letrasespanolas.org/concursos-novela.html</loc>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://letrasespanolas.org/concursos-ensayo.html</loc>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://letrasespanolas.org/concursos-microrrelatos.html</loc>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://letrasespanolas.org/empleo-editorial.html</loc>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://letrasespanolas.org/concursos-teatro.html</loc>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://letrasespanolas.org/premios-poesia-joven.html</loc>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://letrasespanolas.org/concursos-literarios-jovenes.html</loc>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://letrasespanolas.org/concursos-cuentos-infantiles.html</loc>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://letrasespanolas.org/concursos-poesia.html</loc>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
 
   <!-- Directorios principales -->
@@ -78,7 +78,7 @@
   </url>
   <url>
     <loc>https://letrasespanolas.org/agentes.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -163,7 +163,7 @@
 <!-- Artículos — 26 páginas -->
   <url>
     <loc>https://letrasespanolas.org/articulos/agente-literario-espana.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -565,7 +565,7 @@
   </url>
 <url>
   <loc>https://letrasespanolas.org/plan-de-envio-manuscrito.html</loc>
-  <lastmod>2026-12-07</lastmod>
+  <lastmod>2026-12-28</lastmod>
   <changefreq>monthly</changefreq>
   <priority>0.9</priority>
 </url>
