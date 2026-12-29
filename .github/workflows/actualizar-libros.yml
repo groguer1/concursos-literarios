@@ -35,7 +35,7 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add libros.html
+          git add libros.html scripts/libros-historico.json
           git diff --staged --quiet || git commit -m "Actualizacion automatica de novedades $(date +'%d/%m/%Y')"
           git pull --rebase origin main
           git push

@@ -8,8 +8,8 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#f5f2eb">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Novedades literarias — Letras Españolas</title>
-<meta name="description" content="Últimas novedades editoriales españolas. Libros recién publicados de todos los géneros.">
+<title>Libros más vendidos en España: lista actualizada | Letras Españolas</title>
+<meta name="description" content="Los libros más vendidos ahora en las librerías de España y los que han pasado por la lista en los últimos meses. Filtra por género y busca por autor o título.">
 <!-- Cookies: todo denegado hasta que el visitante acepte. Analytics lo carga /cookie-consent.js -->
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',analytics_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});</script>
 <script src="/cookie-consent.js" defer></script>
@@ -75,6 +75,9 @@ header{border-bottom:2px solid var(--ink);position:relative}
 .book-search-btn:hover{background:var(--accent)}
 .book-amazon-btn{margin-top:4px;background:transparent;color:var(--ink);border:1px solid var(--ink)}
 .book-amazon-btn:hover{color:var(--paper)}
+.books-month{margin-bottom:2.5rem}
+@media(max-width:480px){.books-grid{grid-template-columns:1fr 1fr;gap:1rem}}
+.books-month-title{font-family:'Playfair Display',serif;font-size:1.25rem;margin:0 0 1rem;padding-bottom:.4rem;border-bottom:1px solid var(--border)}
 .empty{text-align:center;padding:3rem;color:var(--muted);border:1px solid var(--border);background:white}
 .stats-bar{display:flex;gap:2rem;padding:.75rem 0;border-bottom:1px solid var(--border);margin-bottom:1.25rem;flex-wrap:wrap}
 .stat{display:flex;align-items:baseline;gap:6px}
@@ -141,10 +144,12 @@ footer a:hover{color:var(--ink)}
 <div class="container">
   <div class="layout">
     <main>
-      <h1 class="section-title">Últimas novedades editoriales</h1>
-      <div class="section-sub">Libros recién publicados en España · Todos los géneros · Actualizado semanalmente</div>
+      <h1 class="section-title">Los libros más vendidos en España</h1>
+      <div class="section-sub">Según las librerías españolas · Se actualiza cada diez días</div>
 
-      <p class="dir-intro">Este directorio reúne las últimas novedades editoriales publicadas en España, con una lista que se actualiza automáticamente a partir de los lanzamientos más recientes del mercado del libro. Para cada título encontrarás autor, editorial, género, fecha aproximada de publicación y una breve sinopsis, junto con la portada cuando está disponible, de modo que puedas hacerte una idea rápida de la obra antes de buscarla en librerías o plataformas online. Puedes filtrar por género usando los botones superiores (narrativa, poesía, ensayo, infantil o teatro) o escribir directamente en el buscador el título, el autor o la editorial que te interesa. Cada ficha incluye además un botón que lleva directamente a la página del libro en una librería online, para que no tengas que buscarlo tú. Este listado resulta útil tanto para lectores que quieren estar al día de las novedades como para escritores que quieren observar qué géneros y editoriales tienen más actividad en cada momento. Si estás valorando publicar tu propio libro, puede interesarte comparar antes las diferencias entre <a href="articulos/autopublicacion-vs-editorial-tradicional-espana.html">autopublicación y editorial tradicional</a>, o revisar <a href="articulos/cuanto-cuesta-autopublicar-libro-espana.html">cuánto cuesta autopublicar un libro en España</a> para calcular tu presupuesto con cifras reales antes de dar el paso.</p>
+      <p class="dir-intro">Estos son los libros que más se venden ahora en las librerías de España, según la lista que publica CEGAL, la confederación de libreros. Debajo están los que han pasado por ella desde abril de 2026, por meses. Puedes filtrar por género o buscar un título, un autor o una editorial. Los botones de cada libro llevan a la tienda.</p>
+
+<p class="dir-intro">¿Has escrito el tuyo? Mira las diferencias entre <a href="articulos/autopublicacion-vs-editorial-tradicional-espana.html">autopublicación y editorial tradicional</a> y <a href="articulos/cuanto-cuesta-autopublicar-libro-espana.html">cuánto cuesta autopublicar un libro en España</a>.</p>
 
 <p class="dir-intro" id="ebooks-oferta">¿Lees en formato digital? En nuestra web Chollos de Libros tienes los <a href="https://chollosdelibros.es/ofertas-kindle-hoy.html">ebooks en español que están hoy en oferta</a> y una <a href="https://chollosdelibros.es/mejor-kindle-comparativa.html">comparativa para saber qué Kindle comprar</a>.</p>
 
@@ -155,7 +160,7 @@ footer a:hover{color:var(--ink)}
 <script>if(Date.now()<Date.parse("2027-01-03T00:00:00+01:00"))document.querySelector(".oferta-libreria").hidden=false;</script>
 <!-- OFERTA-LIBRERIA-FIN -->
 <div class="stats-bar">
-        <div class="stat"><span class="stat-num" id="total-libros">0</span><span class="stat-label">Novedades</span></div>
+        <div class="stat"><span class="stat-num" id="total-libros">0</span><span class="stat-label">Libros</span></div>
         <div class="stat"><span class="stat-num" id="total-editoriales">0</span><span class="stat-label">Editoriales</span></div>
       </div>
 
@@ -170,350 +175,1659 @@ footer a:hover{color:var(--ink)}
         <button class="filter-btn" onclick="setGenero('ensayo',this)">Ensayo</button>
         <button class="filter-btn" onclick="setGenero('infantil',this)">Infantil</button>
         <button class="filter-btn" onclick="setGenero('teatro',this)">Teatro</button>
+        <button class="filter-btn" onclick="setGenero('comic',this)">Cómic y manga</button>
       </div>
 
-      <div class="books-grid" id="books-grid">
-<div class="book-card" data-genero="narrativa" data-search="cosamala alana s. portero seix barral">
-<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788432/978843225143.gif" alt="Cosamala" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-<div class="book-cover-placeholder" style="display:none">
-<div>
-<div style="font-weight:700;margin-bottom:.5rem">Cosamala</div>
-<div style="font-size:.7rem">Alana S. Portero</div>
-</div>
-</div>
+      <div id="books-list">
+<!-- LIBROS-INI -->
+<section class="books-month">
+<h2 class="books-month-title">Los más vendidos ahora</h2>
+<div class="books-grid">
+<div class="book-card" data-genero="narrativa" data-search="cosamala alana s. portero seix barral cosamala alana s. portero seix barral">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788432/978843225143.gif" alt="Portada de Cosamala" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Cosamala</div>
 <div class="book-info">
 <div class="book-title">Cosamala</div>
 <div class="book-author">Alana S. Portero</div>
-<div class="book-editorial">Seix Barral · 12/2026</div>
+<div class="book-editorial">Seix Barral</div>
 <div class="book-genre">Narrativa</div>
 <a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-cosamala%2F9788432251436%2F18312315" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
 <a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788432251436&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
 </div>
 </div>
-<div class="book-card" data-genero="narrativa" data-search="la hora antes del alba isabel allende editorial planeta">
-<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788408/978840832883.gif" alt="La hora antes del alba" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-<div class="book-cover-placeholder" style="display:none">
-<div>
-<div style="font-weight:700;margin-bottom:.5rem">La hora antes del alba</div>
-<div style="font-size:.7rem">Isabel Allende</div>
-</div>
-</div>
+<div class="book-card" data-genero="narrativa" data-search="la hora antes del alba isabel allende planeta la hora antes del alba isabel allende planeta">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788408/978840832883.gif" alt="Portada de La hora antes del alba" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">La hora antes del alba</div>
 <div class="book-info">
 <div class="book-title">La hora antes del alba</div>
 <div class="book-author">Isabel Allende</div>
-<div class="book-editorial">Editorial Planeta · 12/2026</div>
+<div class="book-editorial">Planeta</div>
 <div class="book-genre">Narrativa</div>
 <a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-la-hora-antes-del-alba-premio-planeta-2026%2F9788408328834%2F19012647" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
 <a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788408328834&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
 </div>
 </div>
-<div class="book-card" data-genero="otro" data-search="evangelio 2027 (edibesa) carlos g del cerro / jose luis alvarez edibesa">
-<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788419/978841964087.gif" alt="EVANGELIO 2027 (EDIBESA)" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-<div class="book-cover-placeholder" style="display:none">
-<div>
-<div style="font-weight:700;margin-bottom:.5rem">EVANGELIO 2027 (EDIBESA)</div>
-<div style="font-size:.7rem">Carlos G del Cerro / Jose Luis Alvarez</div>
-</div>
-</div>
-<div class="book-info">
-<div class="book-title">EVANGELIO 2027 (EDIBESA)</div>
-<div class="book-author">Carlos G del Cerro / Jose Luis Alvarez</div>
-<div class="book-editorial">EDIBESA · 12/2026</div>
-<div class="book-genre">Otro</div>
-<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-evangelio-2027-bolsillo%2F9788419640871%2F18300073" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
-<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788419640871&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
-</div>
-</div>
-<div class="book-card" data-genero="narrativa" data-search="espinas en el aire javier castillo suma">
-<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788491/978849129602.gif" alt="Espinas en el aire" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-<div class="book-cover-placeholder" style="display:none">
-<div>
-<div style="font-weight:700;margin-bottom:.5rem">Espinas en el aire</div>
-<div style="font-size:.7rem">Javier Castillo</div>
-</div>
-</div>
+<div class="book-card" data-genero="narrativa" data-search="espinas en el aire javier castillo suma de letras espinas en el aire javier castillo suma de letras">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788491/978849129602.gif" alt="Portada de Espinas en el aire" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Espinas en el aire</div>
 <div class="book-info">
 <div class="book-title">Espinas en el aire</div>
 <div class="book-author">Javier Castillo</div>
-<div class="book-editorial">SUMA · 12/2026</div>
+<div class="book-editorial">Suma de Letras</div>
 <div class="book-genre">Narrativa</div>
 <a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-espinas-en-el-aire%2F9788491296027%2F18732327" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
 <a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788491296027&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
 </div>
 </div>
-<div class="book-card" data-genero="narrativa" data-search="todas las noches, todas las ciudades dolores redondo ediciones destino">
-<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788423/978842337050.gif" alt="Todas las noches, todas las ciudades" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-<div class="book-cover-placeholder" style="display:none">
-<div>
-<div style="font-weight:700;margin-bottom:.5rem">Todas las noches, todas las ciudades</div>
-<div style="font-size:.7rem">Dolores Redondo</div>
-</div>
-</div>
+<div class="book-card" data-genero="narrativa" data-search="todas las noches, todas las ciudades dolores redondo destino todas las noches, todas las ciudades dolores redondo destino">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788423/978842337050.gif" alt="Portada de Todas las noches, todas las ciudades" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Todas las noches, todas las ciudades</div>
 <div class="book-info">
 <div class="book-title">Todas las noches, todas las ciudades</div>
 <div class="book-author">Dolores Redondo</div>
-<div class="book-editorial">Ediciones Destino · 12/2026</div>
+<div class="book-editorial">Destino</div>
 <div class="book-genre">Narrativa</div>
 <a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-todas-las-noches-todas-las-ciudades%2F9788423370504%2F18308659" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
 <a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788423370504&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
 </div>
 </div>
-<div class="book-card" data-genero="narrativa" data-search="la hipótesis más peligrosa arturo pérez-reverte alfaguara">
-<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9791387/979138784600.gif" alt="La hipótesis más peligrosa" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-<div class="book-cover-placeholder" style="display:none">
-<div>
-<div style="font-weight:700;margin-bottom:.5rem">La hipótesis más peligrosa</div>
-<div style="font-size:.7rem">Arturo Pérez-Reverte</div>
-</div>
-</div>
+<div class="book-card" data-genero="narrativa" data-search="la hipótesis más peligrosa arturo pérez-reverte alfaguara la hipotesis mas peligrosa arturo perez-reverte alfaguara">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9791387/979138784600.gif" alt="Portada de La hipótesis más peligrosa" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">La hipótesis más peligrosa</div>
 <div class="book-info">
 <div class="book-title">La hipótesis más peligrosa</div>
 <div class="book-author">Arturo Pérez-Reverte</div>
-<div class="book-editorial">ALFAGUARA · 12/2026</div>
+<div class="book-editorial">Alfaguara</div>
 <div class="book-genre">Narrativa</div>
 <a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-la-hipotesis-mas-peligrosa%2F9791387846008%2F18321751" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
 <a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9791387846008&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
 </div>
 </div>
-<div class="book-card" data-genero="otro" data-search="murdoku: 80 acertijos de lógica y asesinatos manuel garand ediciones temas de hoy">
-<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9791387/979138786938.gif" alt="Murdoku: 80 acertijos de lógica y asesinatos" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-<div class="book-cover-placeholder" style="display:none">
-<div>
-<div style="font-weight:700;margin-bottom:.5rem">Murdoku: 80 acertijos de lógica y asesinatos</div>
-<div style="font-size:.7rem">Manuel Garand</div>
-</div>
-</div>
+<div class="book-card" data-genero="otros" data-search="murdoku: 80 acertijos de lógica y asesinatos manuel garand temas de hoy murdoku: 80 acertijos de logica y asesinatos manuel garand temas de hoy">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9791387/979138786938.gif" alt="Portada de Murdoku: 80 acertijos de lógica y asesinatos" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Murdoku: 80 acertijos de lógica y asesinatos</div>
 <div class="book-info">
 <div class="book-title">Murdoku: 80 acertijos de lógica y asesinatos</div>
 <div class="book-author">Manuel Garand</div>
-<div class="book-editorial">Ediciones Temas de Hoy · 12/2026</div>
-<div class="book-genre">Otro</div>
+<div class="book-editorial">Temas de Hoy</div>
+<div class="book-genre">Otros</div>
 <a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-murdoku-volumen-1%2F9791387869380%2F17135403" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
 <a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9791387869380&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
 </div>
 </div>
-<div class="book-card" data-genero="otro" data-search="evangelio 2027 (edibesa) letra grande carlos g del cerro / jose luis alvarez edibesa">
-<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788419/978841964088.gif" alt="EVANGELIO 2027 (EDIBESA) LETRA GRANDE" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-<div class="book-cover-placeholder" style="display:none">
-<div>
-<div style="font-weight:700;margin-bottom:.5rem">EVANGELIO 2027 (EDIBESA) LETRA GRANDE</div>
-<div style="font-size:.7rem">Carlos G del Cerro / Jose Luis Alvarez</div>
-</div>
-</div>
-<div class="book-info">
-<div class="book-title">EVANGELIO 2027 (EDIBESA) LETRA GRANDE</div>
-<div class="book-author">Carlos G del Cerro / Jose Luis Alvarez</div>
-<div class="book-editorial">EDIBESA · 12/2026</div>
-<div class="book-genre">Otro</div>
-<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-evangelio-2027-letra-grande%2F9788419640888%2F18300072" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
-<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788419640888&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
-</div>
-</div>
-<div class="book-card" data-genero="ensayo" data-search="íntimo isabel díaz ayuso editorial planeta">
-<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788408/978840833125.gif" alt="Íntimo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-<div class="book-cover-placeholder" style="display:none">
-<div>
-<div style="font-weight:700;margin-bottom:.5rem">Íntimo</div>
-<div style="font-size:.7rem">Isabel Díaz Ayuso</div>
-</div>
-</div>
+<div class="book-card" data-genero="ensayo" data-search="íntimo isabel díaz ayuso planeta intimo isabel diaz ayuso planeta">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788408/978840833125.gif" alt="Portada de Íntimo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Íntimo</div>
 <div class="book-info">
 <div class="book-title">Íntimo</div>
 <div class="book-author">Isabel Díaz Ayuso</div>
-<div class="book-editorial">Editorial Planeta · 12/2026</div>
+<div class="book-editorial">Planeta</div>
 <div class="book-genre">Ensayo</div>
 <a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-intimo%2F9788408331254%2F18853711" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
 <a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788408331254&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
 </div>
 </div>
-<div class="book-card" data-genero="narrativa" data-search="la madre josé maría zavala b">
-<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788466/978846668536.gif" alt="La madre" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-<div class="book-cover-placeholder" style="display:none">
-<div>
-<div style="font-weight:700;margin-bottom:.5rem">La madre</div>
-<div style="font-size:.7rem">José María Zavala</div>
-</div>
-</div>
+<div class="book-card" data-genero="narrativa" data-search="la madre josé maría zavala ediciones b la madre jose maria zavala ediciones b">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788466/978846668536.gif" alt="Portada de La madre" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">La madre</div>
 <div class="book-info">
 <div class="book-title">La madre</div>
 <div class="book-author">José María Zavala</div>
-<div class="book-editorial">B · 12/2026</div>
+<div class="book-editorial">Ediciones B</div>
 <div class="book-genre">Narrativa</div>
 <a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-la-madre%2F9788466685368%2F18485561" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
 <a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788466685368&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
 </div>
 </div>
-<div class="book-card" data-genero="narrativa" data-search="un día en la vida de clarita rosa montero alfaguara">
-<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9791387/979138797534.gif" alt="Un día en la vida de Clarita" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-<div class="book-cover-placeholder" style="display:none">
-<div>
-<div style="font-weight:700;margin-bottom:.5rem">Un día en la vida de Clarita</div>
-<div style="font-size:.7rem">Rosa Montero</div>
-</div>
-</div>
+<div class="book-card" data-genero="narrativa" data-search="un día en la vida de clarita rosa montero alfaguara un dia en la vida de clarita rosa montero alfaguara">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9791387/979138797534.gif" alt="Portada de Un día en la vida de Clarita" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Un día en la vida de Clarita</div>
 <div class="book-info">
 <div class="book-title">Un día en la vida de Clarita</div>
 <div class="book-author">Rosa Montero</div>
-<div class="book-editorial">ALFAGUARA · 12/2026</div>
+<div class="book-editorial">Alfaguara</div>
 <div class="book-genre">Narrativa</div>
 <a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-un-dia-en-la-vida-de-clarita%2F9791387975340%2F18209931" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
 <a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9791387975340&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
 </div>
 </div>
-<div class="book-card" data-genero="otro" data-search="taco calendario del corazón de jesús - clásico - 2027 vv. ediciones mensajero, s.a.">
-<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788427/978842715055.gif" alt="Taco Calendario del Corazón de Jesús - Clásico - 2027" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-<div class="book-cover-placeholder" style="display:none">
-<div>
-<div style="font-weight:700;margin-bottom:.5rem">Taco Calendario del Corazón de Jesús - Clásico - 2027</div>
-<div style="font-size:.7rem">VV.</div>
-</div>
-</div>
-<div class="book-info">
-<div class="book-title">Taco Calendario del Corazón de Jesús - Clásico - 2027</div>
-<div class="book-author">VV.</div>
-<div class="book-editorial">Ediciones Mensajero, S.A. · 12/2026</div>
-<div class="book-genre">Otro</div>
-<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2F%3Fquery%3D9788427150553" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
-<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788427150553&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
-</div>
-</div>
-<div class="book-card" data-genero="narrativa" data-search="koljós emmanuel carrère editorial anagrama s.a.u.">
-<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788433/978843394909.gif" alt="Koljós" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-<div class="book-cover-placeholder" style="display:none">
-<div>
-<div style="font-weight:700;margin-bottom:.5rem">Koljós</div>
-<div style="font-size:.7rem">Emmanuel Carrère</div>
-</div>
-</div>
+<div class="book-card" data-genero="narrativa" data-search="koljós emmanuel carrère anagrama koljos emmanuel carrere anagrama">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788433/978843394909.gif" alt="Portada de Koljós" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Koljós</div>
 <div class="book-info">
 <div class="book-title">Koljós</div>
 <div class="book-author">Emmanuel Carrère</div>
-<div class="book-editorial">Editorial Anagrama S.A.U. · 02/2025</div>
+<div class="book-editorial">Anagrama</div>
 <div class="book-genre">Narrativa</div>
 <a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-koljos%2F9788433949097%2F17835555" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
 <a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788433949097&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
 </div>
 </div>
-<div class="book-card" data-genero="narrativa" data-search="el viaje eloy moreno b">
-<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788466/978846668538.gif" alt="El viaje" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-<div class="book-cover-placeholder" style="display:none">
-<div>
-<div style="font-weight:700;margin-bottom:.5rem">El viaje</div>
-<div style="font-size:.7rem">Eloy Moreno</div>
-</div>
-</div>
+<div class="book-card" data-genero="narrativa" data-search="el viaje eloy moreno ediciones b el viaje eloy moreno ediciones b">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788466/978846668538.gif" alt="Portada de El viaje" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">El viaje</div>
 <div class="book-info">
 <div class="book-title">El viaje</div>
 <div class="book-author">Eloy Moreno</div>
-<div class="book-editorial">B · 12/2026</div>
+<div class="book-editorial">Ediciones B</div>
 <div class="book-genre">Narrativa</div>
 <a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-el-viaje%2F9788466685382%2F18768745" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
 <a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788466685382&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
 </div>
 </div>
-<div class="book-card" data-genero="historia" data-search="corona nostra nieves concostrina la esfera de los libros, s.l.">
-<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788410/978841094417.gif" alt="Corona Nostra" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-<div class="book-cover-placeholder" style="display:none">
-<div>
-<div style="font-weight:700;margin-bottom:.5rem">Corona Nostra</div>
-<div style="font-size:.7rem">Nieves Concostrina</div>
-</div>
-</div>
+<div class="book-card" data-genero="ensayo" data-search="corona nostra nieves concostrina la esfera de los libros corona nostra nieves concostrina la esfera de los libros">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788410/978841094417.gif" alt="Portada de Corona Nostra" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Corona Nostra</div>
 <div class="book-info">
 <div class="book-title">Corona Nostra</div>
 <div class="book-author">Nieves Concostrina</div>
-<div class="book-editorial">LA ESFERA DE LOS LIBROS, S.L. · 12/2026</div>
-<div class="book-genre">Historia</div>
+<div class="book-editorial">La Esfera de los Libros</div>
+<div class="book-genre">Ensayo</div>
 <a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-corona-nostra%2F9788410944176%2F18856989" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
 <a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788410944176&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
 </div>
 </div>
-<div class="book-card" data-genero="narrativa" data-search="las gratitudes delphine de vigan editorial anagrama s.a.u.">
-<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788433/978843398083.gif" alt="Las gratitudes" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-<div class="book-cover-placeholder" style="display:none">
-<div>
-<div style="font-weight:700;margin-bottom:.5rem">Las gratitudes</div>
-<div style="font-size:.7rem">Delphine de Vigan</div>
-</div>
-</div>
+<div class="book-card" data-genero="narrativa" data-search="las gratitudes delphine de vigan anagrama las gratitudes delphine de vigan anagrama">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788433/978843398083.gif" alt="Portada de Las gratitudes" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Las gratitudes</div>
 <div class="book-info">
 <div class="book-title">Las gratitudes</div>
 <div class="book-author">Delphine de Vigan</div>
-<div class="book-editorial">Editorial Anagrama S.A.U. · 12/2026</div>
+<div class="book-editorial">Anagrama</div>
 <div class="book-genre">Narrativa</div>
 <a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-las-gratitudes%2F9788433980830%2F12163053" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
 <a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788433980830&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
 </div>
 </div>
-<div class="book-card" data-genero="ensayo" data-search="el hijo del oligarca patrick radden keefe seix barral">
-<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788432/978843225126.gif" alt="El hijo del oligarca" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-<div class="book-cover-placeholder" style="display:none">
-<div>
-<div style="font-weight:700;margin-bottom:.5rem">El hijo del oligarca</div>
-<div style="font-size:.7rem">Patrick Radden Keefe</div>
-</div>
-</div>
+<div class="book-card" data-genero="ensayo" data-search="el hijo del oligarca patrick radden keefe seix barral el hijo del oligarca patrick radden keefe seix barral">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788432/978843225126.gif" alt="Portada de El hijo del oligarca" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">El hijo del oligarca</div>
 <div class="book-info">
 <div class="book-title">El hijo del oligarca</div>
 <div class="book-author">Patrick Radden Keefe</div>
-<div class="book-editorial">Seix Barral · 12/2026</div>
+<div class="book-editorial">Seix Barral</div>
 <div class="book-genre">Ensayo</div>
 <a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-el-hijo-del-oligarca%2F9788432251269%2F18275385" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
 <a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788432251269&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
 </div>
 </div>
-<div class="book-card" data-genero="narrativa" data-search="principio, medio, fin valeria luiselli feltrinelli editores">
-<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9791388/979138811100.gif" alt="Principio, medio, fin" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-<div class="book-cover-placeholder" style="display:none">
-<div>
-<div style="font-weight:700;margin-bottom:.5rem">Principio, medio, fin</div>
-<div style="font-size:.7rem">Valeria Luiselli</div>
-</div>
-</div>
+<div class="book-card" data-genero="narrativa" data-search="principio, medio, fin valeria luiselli feltrinelli editores principio, medio, fin valeria luiselli feltrinelli editores">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9791388/979138811100.gif" alt="Portada de Principio, medio, fin" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Principio, medio, fin</div>
 <div class="book-info">
 <div class="book-title">Principio, medio, fin</div>
 <div class="book-author">Valeria Luiselli</div>
-<div class="book-editorial">Feltrinelli Editores · 12/2026</div>
+<div class="book-editorial">Feltrinelli Editores</div>
 <div class="book-genre">Narrativa</div>
 <a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-principio-medio-fin%2F9791388111006%2F18055181" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
 <a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9791388111006&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
 </div>
 </div>
-<div class="book-card" data-genero="infantil" data-search="el secreto mejor guardado del gran museo del prado diego arboleda rodriguez nórdica libros">
-<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9791388/979138830618.gif" alt="El secreto mejor guardado del Gran Museo del Prado" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-<div class="book-cover-placeholder" style="display:none">
-<div>
-<div style="font-weight:700;margin-bottom:.5rem">El secreto mejor guardado del Gran Museo del Prado</div>
-<div style="font-size:.7rem">Diego Arboleda Rodriguez</div>
-</div>
-</div>
+<div class="book-card" data-genero="infantil" data-search="el secreto mejor guardado del gran museo del prado diego arboleda rodriguez nórdica libros el secreto mejor guardado del gran museo del prado diego arboleda rodriguez nordica libros">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9791388/979138830618.gif" alt="Portada de El secreto mejor guardado del Gran Museo del Prado" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">El secreto mejor guardado del Gran Museo del Prado</div>
 <div class="book-info">
 <div class="book-title">El secreto mejor guardado del Gran Museo del Prado</div>
 <div class="book-author">Diego Arboleda Rodriguez</div>
-<div class="book-editorial">Nórdica Libros · 12/2026</div>
+<div class="book-editorial">Nórdica Libros</div>
 <div class="book-genre">Infantil</div>
 <a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-el-secreto-mejor-guardado-del-gran-museo-del-prado%2F9791388306181%2F18766050" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
 <a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9791388306181&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
 </div>
 </div>
-<div class="book-card" data-genero="narrativa" data-search="una familia moderna julia navarro plaza &amp; janes">
-<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788401/978840103379.gif" alt="Una familia moderna" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-<div class="book-cover-placeholder" style="display:none">
-<div>
-<div style="font-weight:700;margin-bottom:.5rem">Una familia moderna</div>
-<div style="font-size:.7rem">Julia Navarro</div>
-</div>
-</div>
+<div class="book-card" data-genero="narrativa" data-search="una familia moderna julia navarro plaza &amp; janés una familia moderna julia navarro plaza &amp; janes">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788401/978840103379.gif" alt="Portada de Una familia moderna" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Una familia moderna</div>
 <div class="book-info">
 <div class="book-title">Una familia moderna</div>
 <div class="book-author">Julia Navarro</div>
-<div class="book-editorial">PLAZA &amp; JANES · 09/2025</div>
+<div class="book-editorial">Plaza &amp; Janés</div>
 <div class="book-genre">Narrativa</div>
 <a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-una-familia-moderna%2F9788401033797%2F18293354" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
 <a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788401033797&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
 </div>
 </div>
-<div class="empty" id="no-results" style="display:none;grid-column:1/-1">No se encontraron libros con esos criterios</div>
+</div>
+</section>
+<section class="books-month">
+<h2 class="books-month-title">En la lista hasta diciembre de 2026</h2>
+<div class="books-grid">
+<div class="book-card" data-genero="comic y manga" data-search="atelier of witch hat 5 (edición grimorio) kamome shirahama milky way ediciones atelier of witch hat 5 (edicion grimorio) kamome shirahama milky way ediciones">
+
+<div class="book-cover-placeholder" style="">Atelier of Witch Hat 5 (edición Grimorio)</div>
+<div class="book-info">
+<div class="book-title">Atelier of Witch Hat 5 (edición Grimorio)</div>
+<div class="book-author">Kamome Shirahama</div>
+<div class="book-editorial">Milky Way Ediciones</div>
+<div class="book-genre">Cómic y manga</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2F%3Fquery%3D9791388495229" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9791388495229&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="la mala costumbre alana s. portero seix barral la mala costumbre alana s. portero seix barral">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788432/978843224212.gif" alt="Portada de La mala costumbre" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">La mala costumbre</div>
+<div class="book-info">
+<div class="book-title">La mala costumbre</div>
+<div class="book-author">Alana S. Portero</div>
+<div class="book-editorial">Seix Barral</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-la-mala-costumbre%2F9788432242120%2F13570679" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788432242120&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="la añoranza sergio hernández planeta la anoranza sergio hernandez planeta">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788408/978840832885.gif" alt="Portada de La añoranza" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">La añoranza</div>
+<div class="book-info">
+<div class="book-title">La añoranza</div>
+<div class="book-author">Sergio Hernández</div>
+<div class="book-editorial">Planeta</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-la-anoranza-finalista-premio-planeta-2026%2F9788408328858%2F19012648" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788408328858&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="todo bajo control, menos tú megan maxwell espasa todo bajo control, menos tu megan maxwell espasa">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788467/978846708337.gif" alt="Portada de Todo bajo control, menos tú" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Todo bajo control, menos tú</div>
+<div class="book-info">
+<div class="book-title">Todo bajo control, menos tú</div>
+<div class="book-author">Megan Maxwell</div>
+<div class="book-editorial">Espasa</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-todo-bajo-control-menos-tu%2F9788467083378%2F18312428" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788467083378&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="infantil" data-search="la vida según joselito dav pilkey sm la vida segun joselito dav pilkey sm">
+
+<div class="book-cover-placeholder" style="">La vida según Joselito</div>
+<div class="book-info">
+<div class="book-title">La vida según Joselito</div>
+<div class="book-author">Dav Pilkey</div>
+<div class="book-editorial">SM</div>
+<div class="book-genre">Infantil</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-polican-14-la-vida-segun-joselito%2F9788410557710%2F18842880" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788410557710&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="el divorcio freida mcfadden suma de letras el divorcio freida mcfadden suma de letras">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9791388/979138816353.gif" alt="Portada de El divorcio" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">El divorcio</div>
+<div class="book-info">
+<div class="book-title">El divorcio</div>
+<div class="book-author">Freida McFadden</div>
+<div class="book-editorial">Suma de Letras</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-el-divorcio%2F9791388163531%2F18394655" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9791388163531&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="comic y manga" data-search="atelier of witch hat. special stories kamome shirahama milky way ediciones atelier of witch hat. special stories kamome shirahama milky way ediciones">
+
+<div class="book-cover-placeholder" style="">Atelier of Witch Hat. Special Stories</div>
+<div class="book-info">
+<div class="book-title">Atelier of Witch Hat. Special Stories</div>
+<div class="book-author">Kamome Shirahama</div>
+<div class="book-editorial">Milky Way Ediciones</div>
+<div class="book-genre">Cómic y manga</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2F%3Fquery%3D9791388495236" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9791388495236&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="ensayo" data-search="el libro de los motes federico jiménez losantos espasa el libro de los motes federico jimenez losantos espasa">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788467/978846708029.gif" alt="Portada de El libro de los motes" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">El libro de los motes</div>
+<div class="book-info">
+<div class="book-title">El libro de los motes</div>
+<div class="book-author">Federico Jiménez Losantos</div>
+<div class="book-editorial">Espasa</div>
+<div class="book-genre">Ensayo</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-el-libro-de-los-motes%2F9788467080292%2F18681670" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788467080292&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="contenta santiago lorenzo blackie books contenta santiago lorenzo blackie books">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9791388/979138815475.gif" alt="Portada de Contenta" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Contenta</div>
+<div class="book-info">
+<div class="book-title">Contenta</div>
+<div class="book-author">Santiago Lorenzo</div>
+<div class="book-editorial">Blackie Books</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-contenta%2F9791388154751%2F18577179" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9791388154751&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+</div>
+</section>
+<section class="books-month">
+<h2 class="books-month-title">En la lista hasta noviembre de 2026</h2>
+<div class="books-grid">
+<div class="book-card" data-genero="comic y manga" data-search="vengadores: armagedón 2 chip zdarsky panini comics vengadores: armagedon 2 chip zdarsky panini comics">
+
+<div class="book-cover-placeholder" style="">Vengadores: Armagedón 2</div>
+<div class="book-info">
+<div class="book-title">Vengadores: Armagedón 2</div>
+<div class="book-author">Chip Zdarsky</div>
+<div class="book-editorial">Panini Comics</div>
+<div class="book-genre">Cómic y manga</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-vengadores-armagedon-2-de-5%2F9791370581695%2F19078084" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9791370581695&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="una corte de armonía rota sarah j. maas crossbooks una corte de armonia rota sarah j. maas crossbooks">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788408/978840832533.gif" alt="Portada de Una corte de armonía rota" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Una corte de armonía rota</div>
+<div class="book-info">
+<div class="book-title">Una corte de armonía rota</div>
+<div class="book-author">Sarah J. Maas</div>
+<div class="book-editorial">Crossbooks</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-una-corte-de-armonia-rota%2F9788408325338%2F18227280" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788408325338&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="comic y manga" data-search="vidas con nombre almudena ariza y fermín solís salamandra graphic vidas con nombre almudena ariza y fermin solis salamandra graphic">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788419/978841998140.gif" alt="Portada de Vidas con nombre" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Vidas con nombre</div>
+<div class="book-info">
+<div class="book-title">Vidas con nombre</div>
+<div class="book-author">Almudena Ariza y Fermín Solís</div>
+<div class="book-editorial">Salamandra Graphic</div>
+<div class="book-genre">Cómic y manga</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-vidas-con-nombre%2F9788419981400%2F18394609" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788419981400&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="un hombre de honor paloma sánchez-garnica planeta un hombre de honor paloma sanchez-garnica planeta">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788408/978840832659.gif" alt="Portada de Un hombre de honor" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Un hombre de honor</div>
+<div class="book-info">
+<div class="book-title">Un hombre de honor</div>
+<div class="book-author">Paloma Sánchez-Garnica</div>
+<div class="book-editorial">Planeta</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-un-hombre-de-honor%2F9788408326595%2F18293098" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788408326595&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="comerás flores lucía solla sobral libros del asteroide comeras flores lucia solla sobral libros del asteroide">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788410/978841017859.gif" alt="Portada de Comerás flores" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Comerás flores</div>
+<div class="book-info">
+<div class="book-title">Comerás flores</div>
+<div class="book-author">Lucía Solla Sobral</div>
+<div class="book-editorial">Libros del Asteroide</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-comeras-flores%2F9788410178595%2F17139851" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788410178595&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="el hombre que solo escribía en los aviones pedro almodóvar reservoir books el hombre que solo escribia en los aviones pedro almodovar reservoir books">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9791387/979138774056.gif" alt="Portada de El hombre que solo escribía en los aviones" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">El hombre que solo escribía en los aviones</div>
+<div class="book-info">
+<div class="book-title">El hombre que solo escribía en los aviones</div>
+<div class="book-author">Pedro Almodóvar</div>
+<div class="book-editorial">Reservoir Books</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-el-hombre-que-solo-escribia-en-los-aviones%2F9791387740566%2F18257408" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9791387740566&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="los diarios de la boticaria hyūga natsu distrito manga los diarios de la boticaria hyuga natsu distrito manga">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9791387/979138796296.gif" alt="Portada de Los diarios de la boticaria" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Los diarios de la boticaria</div>
+<div class="book-info">
+<div class="book-title">Los diarios de la boticaria</div>
+<div class="book-author">Hyūga Natsu</div>
+<div class="book-editorial">Distrito Manga</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2F%3Fquery%3D9791387962968" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9791387962968&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="los huérfanos carmen mola planeta los huerfanos carmen mola planeta">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788408/978840832475.gif" alt="Portada de Los Huérfanos" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Los Huérfanos</div>
+<div class="book-info">
+<div class="book-title">Los Huérfanos</div>
+<div class="book-author">Carmen Mola</div>
+<div class="book-editorial">Planeta</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-los-huerfanos%2F9788408324751%2F18275251" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788408324751&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="saciar a la bestia 1 tamara molina faeris editorial saciar a la bestia 1 tamara molina faeris editorial">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9791388/979138810838.gif" alt="Portada de Saciar a la bestia 1" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Saciar a la bestia 1</div>
+<div class="book-info">
+<div class="book-title">Saciar a la bestia 1</div>
+<div class="book-author">Tamara Molina</div>
+<div class="book-editorial">Faeris Editorial</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2F%3Fquery%3D9791388108389" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9791388108389&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="teatro" data-search="la piedra oscura. ushuaia. en mitad de tanto fuego alberto conejero ediciones cátedra la piedra oscura. ushuaia. en mitad de tanto fuego alberto conejero ediciones catedra">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788437/978843765009.gif" alt="Portada de La piedra oscura. Ushuaia. En mitad de tanto fuego" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">La piedra oscura. Ushuaia. En mitad de tanto fuego</div>
+<div class="book-info">
+<div class="book-title">La piedra oscura. Ushuaia. En mitad de tanto fuego</div>
+<div class="book-author">Alberto Conejero</div>
+<div class="book-editorial">Ediciones Cátedra</div>
+<div class="book-genre">Teatro</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-la-piedra-oscura-ushuaia-en-mitad-de-tanto-fuego%2F9788437650098%2F17984310" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788437650098&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="el hombre ideal la vecina rubia libros cúpula el hombre ideal la vecina rubia libros cupula">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788448/978844804959.gif" alt="Portada de El hombre ideal" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">El hombre ideal</div>
+<div class="book-info">
+<div class="book-title">El hombre ideal</div>
+<div class="book-author">La Vecina Rubia</div>
+<div class="book-editorial">Libros Cúpula</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-el-hombre-ideal%2F9788448049591%2F18233534" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788448049591&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="teatro" data-search="la piedra oscura alberto conejero ediciones antígona la piedra oscura alberto conejero ediciones antigona">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788415/978841590607.gif" alt="Portada de La piedra oscura" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">La piedra oscura</div>
+<div class="book-info">
+<div class="book-title">La piedra oscura</div>
+<div class="book-author">Alberto Conejero</div>
+<div class="book-editorial">Ediciones Antígona</div>
+<div class="book-genre">Teatro</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-la-piedra-oscura%2F9788415906070%2F2177294" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788415906070&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="el día de la trilla (empíreo) rebecca yarros planeta el dia de la trilla (empireo) rebecca yarros planeta">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788408/978840832686.gif" alt="Portada de El día de la Trilla (Empíreo)" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">El día de la Trilla (Empíreo)</div>
+<div class="book-info">
+<div class="book-title">El día de la Trilla (Empíreo)</div>
+<div class="book-author">Rebecca Yarros</div>
+<div class="book-editorial">Planeta</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2F%3Fquery%3D9788408326861" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788408326861&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="cuando seas feliz, golpea tú primero tatiana ţîbuleac impedimenta cuando seas feliz, golpea tu primero tatiana tibuleac impedimenta">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9791387/979138764196.gif" alt="Portada de Cuando seas feliz, golpea tú primero" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Cuando seas feliz, golpea tú primero</div>
+<div class="book-info">
+<div class="book-title">Cuando seas feliz, golpea tú primero</div>
+<div class="book-author">Tatiana Ţîbuleac</div>
+<div class="book-editorial">Impedimenta</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-cuando-seas-feliz-golpea-tu-primero%2F9791387641962%2F18181041" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9791387641962&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="otros" data-search="murdoku: viaje al pasado manuel garand temas de hoy murdoku: viaje al pasado manuel garand temas de hoy">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9791388/979138827911.gif" alt="Portada de Murdoku: Viaje al pasado" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Murdoku: Viaje al pasado</div>
+<div class="book-info">
+<div class="book-title">Murdoku: Viaje al pasado</div>
+<div class="book-author">Manuel Garand</div>
+<div class="book-editorial">Temas de Hoy</div>
+<div class="book-genre">Otros</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-murdoku-volumen-2-viaje-al-pasado%2F9791388279119%2F18224989" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9791388279119&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+</div>
+</section>
+<section class="books-month">
+<h2 class="books-month-title">En la lista hasta octubre de 2026</h2>
+<div class="books-grid">
+<div class="book-card" data-genero="ensayo" data-search="un regalo de los dioses antonio basanta y nazareth castellanos siruela un regalo de los dioses antonio basanta y nazareth castellanos siruela">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9791388/979138828908.gif" alt="Portada de Un regalo de los dioses" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Un regalo de los dioses</div>
+<div class="book-info">
+<div class="book-title">Un regalo de los dioses</div>
+<div class="book-author">Antonio Basanta y Nazareth Castellanos</div>
+<div class="book-editorial">Siruela</div>
+<div class="book-genre">Ensayo</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-un-regalo-de-los-dioses%2F9791388289088%2F18278914" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9791388289088&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="tío grande jacobo bergareche mendoza libros del asteroide tio grande jacobo bergareche mendoza libros del asteroide">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9791388/979138805617.gif" alt="Portada de Tío grande" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Tío grande</div>
+<div class="book-info">
+<div class="book-title">Tío grande</div>
+<div class="book-author">Jacobo Bergareche Mendoza</div>
+<div class="book-editorial">Libros del Asteroide</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-tio-grande%2F9791388056178%2F18287560" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9791388056178&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="bajamar ibon martín plaza &amp; janés bajamar ibon martin plaza &amp; janes">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788401/978840103138.gif" alt="Portada de Bajamar" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Bajamar</div>
+<div class="book-info">
+<div class="book-title">Bajamar</div>
+<div class="book-author">Ibon Martín</div>
+<div class="book-editorial">Plaza &amp; Janés</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-bajamar%2F9788401031380%2F18283457" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788401031380&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="pajaritos preñados andrea abreu anagrama pajaritos prenados andrea abreu anagrama">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788433/978843395081.gif" alt="Portada de Pajaritos preñados" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Pajaritos preñados</div>
+<div class="book-info">
+<div class="book-title">Pajaritos preñados</div>
+<div class="book-author">Andrea Abreu</div>
+<div class="book-editorial">Anagrama</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-pajaritos-prenados%2F9788433950819%2F18283519" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788433950819&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="yesteryear caro claire burke adn yesteryear caro claire burke adn">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9791387/979138759641.gif" alt="Portada de Yesteryear" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Yesteryear</div>
+<div class="book-info">
+<div class="book-title">Yesteryear</div>
+<div class="book-author">Caro Claire Burke</div>
+<div class="book-editorial">AdN</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-yesteryear%2F9791387596415%2F17984312" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9791387596415&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="comic y manga" data-search="berserk. master edition 2 kentaro miura panini comics berserk. master edition 2 kentaro miura panini comics">
+
+<div class="book-cover-placeholder" style="">Berserk. Master Edition 2</div>
+<div class="book-info">
+<div class="book-title">Berserk. Master Edition 2</div>
+<div class="book-author">Kentaro Miura</div>
+<div class="book-editorial">Panini Comics</div>
+<div class="book-genre">Cómic y manga</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2F%3Fquery%3D9791370580001" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9791370580001&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="el ojo de la novia frenopática (carl el mazmorrero 6) matt dinniman nova el ojo de la novia frenopatica (carl el mazmorrero 6) matt dinniman nova">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788410/978841046647.gif" alt="Portada de El ojo de la novia frenopática (Carl el Mazmorrero 6)" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">El ojo de la novia frenopática (Carl el Mazmorrero 6)</div>
+<div class="book-info">
+<div class="book-title">El ojo de la novia frenopática (Carl el Mazmorrero 6)</div>
+<div class="book-author">Matt Dinniman</div>
+<div class="book-editorial">Nova</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-el-ojo-de-la-novia-frenopatica-carl-el-mazmorrero-6%2F9788410466470%2F18283470" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788410466470&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="ensayo" data-search="sin respeto byung-chul han ediciones paidós sin respeto byung-chul han ediciones paidos">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788449/978844934584.gif" alt="Portada de Sin respeto" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Sin respeto</div>
+<div class="book-info">
+<div class="book-title">Sin respeto</div>
+<div class="book-author">Byung-Chul Han</div>
+<div class="book-editorial">Ediciones Paidós</div>
+<div class="book-genre">Ensayo</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-sin-respeto%2F9788449345845%2F18275419" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788449345845&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="invisible eloy moreno nube de tinta invisible eloy moreno nube de tinta">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788416/978841658843.gif" alt="Portada de Invisible" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Invisible</div>
+<div class="book-info">
+<div class="book-title">Invisible</div>
+<div class="book-author">Eloy Moreno</div>
+<div class="book-editorial">Nube de Tinta</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-invisible%2F9788416588435%2F5821399" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788416588435&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="fantasma nerea pérez de las heras alfaguara fantasma nerea perez de las heras alfaguara">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788420/978842047936.gif" alt="Portada de Fantasma" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Fantasma</div>
+<div class="book-info">
+<div class="book-title">Fantasma</div>
+<div class="book-author">Nerea Pérez de las Heras</div>
+<div class="book-editorial">Alfaguara</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-fantasma%2F9788420479361%2F18209506" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788420479361&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="dorayaki durian sukegawa chai editora dorayaki durian sukegawa chai editora">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788412/978841276362.gif" alt="Portada de Dorayaki" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Dorayaki</div>
+<div class="book-info">
+<div class="book-title">Dorayaki</div>
+<div class="book-author">Durian Sukegawa</div>
+<div class="book-editorial">Chai Editora</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-dorayaki%2F9788412763621%2F14411380" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788412763621&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="redes (invisible 2) eloy moreno nube de tinta redes (invisible 2) eloy moreno nube de tinta">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788418/978841805035.gif" alt="Portada de Redes (Invisible 2)" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Redes (Invisible 2)</div>
+<div class="book-info">
+<div class="book-title">Redes (Invisible 2)</div>
+<div class="book-author">Eloy Moreno</div>
+<div class="book-editorial">Nube de Tinta</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-redes-invisible-2%2F9788418050350%2F16089623" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788418050350&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="infantil" data-search="mentira care santos edebé mentira care santos edebe">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788468/978846831577.gif" alt="Portada de Mentira" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Mentira</div>
+<div class="book-info">
+<div class="book-title">Mentira</div>
+<div class="book-author">Care Santos</div>
+<div class="book-editorial">Edebé</div>
+<div class="book-genre">Infantil</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-mentira-premio-edebe-2015%2F9788468315775%2F2529758" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788468315775&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="la piel de una gota césar pérez gellida destino la piel de una gota cesar perez gellida destino">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788423/978842337045.gif" alt="Portada de La piel de una gota" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">La piel de una gota</div>
+<div class="book-info">
+<div class="book-title">La piel de una gota</div>
+<div class="book-author">César Pérez Gellida</div>
+<div class="book-editorial">Destino</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-la-piel-de-una-gota%2F9788423370450%2F18275364" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788423370450&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="la inquilina freida mcfadden suma de letras la inquilina freida mcfadden suma de letras">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9791387/979138751244.gif" alt="Portada de La inquilina" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">La inquilina</div>
+<div class="book-info">
+<div class="book-title">La inquilina</div>
+<div class="book-author">Freida McFadden</div>
+<div class="book-editorial">Suma de Letras</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-la-inquilina%2F9791387512446%2F18200840" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9791387512446&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="el llanto de los muertos camilla läckberg planeta el llanto de los muertos camilla lackberg planeta">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788408/978840832553.gif" alt="Portada de El llanto de los muertos" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">El llanto de los muertos</div>
+<div class="book-info">
+<div class="book-title">El llanto de los muertos</div>
+<div class="book-author">Camilla Läckberg</div>
+<div class="book-editorial">Planeta</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-el-llanto-de-los-muertos-los-crimenes-de-fjallbacka%2F9788408325536%2F18275275" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788408325536&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="han cantado bingo lana corujo reservoir books han cantado bingo lana corujo reservoir books">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788410/978841035201.gif" alt="Portada de Han cantado bingo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Han cantado bingo</div>
+<div class="book-info">
+<div class="book-title">Han cantado bingo</div>
+<div class="book-author">Lana Corujo</div>
+<div class="book-editorial">Reservoir Books</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-han-cantado-bingo%2F9788410352018%2F16436532" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788410352018&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+</div>
+</section>
+<section class="books-month">
+<h2 class="books-month-title">En la lista hasta septiembre de 2026</h2>
+<div class="books-grid">
+<div class="book-card" data-genero="narrativa" data-search="lo que podemos saber ian mcewan anagrama lo que podemos saber ian mcewan anagrama">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788433/978843395085.gif" alt="Portada de Lo que podemos saber" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Lo que podemos saber</div>
+<div class="book-info">
+<div class="book-title">Lo que podemos saber</div>
+<div class="book-author">Ian McEwan</div>
+<div class="book-editorial">Anagrama</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-lo-que-podemos-saber%2F9788433950857%2F18354984" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788433950857&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="el amor theodor kallifatides galaxia gutenberg el amor theodor kallifatides galaxia gutenberg">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9791388/979138801990.gif" alt="Portada de El amor" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">El amor</div>
+<div class="book-info">
+<div class="book-title">El amor</div>
+<div class="book-author">Theodor Kallifatides</div>
+<div class="book-editorial">Galaxia Gutenberg</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-el-amor%2F9791388019906%2F18331672" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9791388019906&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="hija del cielo rodrigo cortés random house hija del cielo rodrigo cortes random house">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788439/978843974736.gif" alt="Portada de Hija del cielo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Hija del cielo</div>
+<div class="book-info">
+<div class="book-title">Hija del cielo</div>
+<div class="book-author">Rodrigo Cortés</div>
+<div class="book-editorial">Random House</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-hija-del-cielo%2F9788439747369%2F18209542" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788439747369&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="lázár nelio biedermann salamandra lazar nelio biedermann salamandra">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9791387/979138792801.gif" alt="Portada de Lázár" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Lázár</div>
+<div class="book-info">
+<div class="book-title">Lázár</div>
+<div class="book-author">Nelio Biedermann</div>
+<div class="book-editorial">Salamandra</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-lazar%2F9791387928018%2F18200872" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9791387928018&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="comic y manga" data-search="solo leveling 15 chugong norma editorial solo leveling 15 chugong norma editorial">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788467/978846798266.gif" alt="Portada de Solo Leveling 15" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Solo Leveling 15</div>
+<div class="book-info">
+<div class="book-title">Solo Leveling 15</div>
+<div class="book-author">Chugong</div>
+<div class="book-editorial">Norma Editorial</div>
+<div class="book-genre">Cómic y manga</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2F%3Fquery%3D9788467982664" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788467982664&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="el tren de la medianoche matt haig adn el tren de la medianoche matt haig adn">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9791387/979138759649.gif" alt="Portada de El Tren de la Medianoche" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">El Tren de la Medianoche</div>
+<div class="book-info">
+<div class="book-title">El Tren de la Medianoche</div>
+<div class="book-author">Matt Haig</div>
+<div class="book-editorial">AdN</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-el-tren-de-la-medianoche%2F9791387596491%2F18236730" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9791387596491&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="comic y manga" data-search="kagurabachi 6 takeru hokazono planeta cómic kagurabachi 6 takeru hokazono planeta comic">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9791388/979138810101.gif" alt="Portada de Kagurabachi 6" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Kagurabachi 6</div>
+<div class="book-info">
+<div class="book-title">Kagurabachi 6</div>
+<div class="book-author">Takeru Hokazono</div>
+<div class="book-editorial">Planeta Cómic</div>
+<div class="book-genre">Cómic y manga</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2F%3Fquery%3D9791388101014" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9791388101014&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="comic y manga" data-search="atelier of witch hat 4 (edición grimorio) kamome shirahama milky way ediciones atelier of witch hat 4 (edicion grimorio) kamome shirahama milky way ediciones">
+
+<div class="book-cover-placeholder" style="">Atelier of Witch Hat 4 (edición Grimorio)</div>
+<div class="book-info">
+<div class="book-title">Atelier of Witch Hat 4 (edición Grimorio)</div>
+<div class="book-author">Kamome Shirahama</div>
+<div class="book-editorial">Milky Way Ediciones</div>
+<div class="book-genre">Cómic y manga</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2F%3Fquery%3D9791388055843" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9791388055843&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="zodiac academy 1. el despertar caroline peckham y susanne valenti crossbooks zodiac academy 1. el despertar caroline peckham y susanne valenti crossbooks">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788408/978840832429.gif" alt="Portada de Zodiac Academy 1. El despertar" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Zodiac Academy 1. El despertar</div>
+<div class="book-info">
+<div class="book-title">Zodiac Academy 1. El despertar</div>
+<div class="book-author">Caroline Peckham y Susanne Valenti</div>
+<div class="book-editorial">Crossbooks</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-zodiac-academy-1-el-despertar-edicion-especial%2F9788408324294%2F18275243" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788408324294&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="el falsificador rafael tarradas bultó espasa el falsificador rafael tarradas bulto espasa">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788467/978846708300.gif" alt="Portada de El falsificador" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">El falsificador</div>
+<div class="book-info">
+<div class="book-title">El falsificador</div>
+<div class="book-author">Rafael Tarradas Bultó</div>
+<div class="book-editorial">Espasa</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-el-falsificador%2F9788467083002%2F18275432" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788467083002&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="la biblioteca de la medianoche matt haig adn la biblioteca de la medianoche matt haig adn">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788410/978841013840.gif" alt="Portada de La Biblioteca de la Medianoche" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">La Biblioteca de la Medianoche</div>
+<div class="book-info">
+<div class="book-title">La Biblioteca de la Medianoche</div>
+<div class="book-author">Matt Haig</div>
+<div class="book-editorial">AdN</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-la-biblioteca-de-la-medianoche-bolsillo%2F9788410138407%2F15963937" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788410138407&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="el verano en que mi madre tuvo los ojos verdes tatiana ţîbuleac impedimenta el verano en que mi madre tuvo los ojos verdes tatiana tibuleac impedimenta">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788417/978841755303.gif" alt="Portada de El verano en que mi madre tuvo los ojos verdes" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">El verano en que mi madre tuvo los ojos verdes</div>
+<div class="book-info">
+<div class="book-title">El verano en que mi madre tuvo los ojos verdes</div>
+<div class="book-author">Tatiana Ţîbuleac</div>
+<div class="book-editorial">Impedimenta</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-el-verano-en-que-mi-madre-tuvo-los-ojos-verdes%2F9788417553036%2F9179705" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788417553036&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="la hija del joyero inma aguilera ediciones b la hija del joyero inma aguilera ediciones b">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788466/978846668501.gif" alt="Portada de La hija del joyero" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">La hija del joyero</div>
+<div class="book-info">
+<div class="book-title">La hija del joyero</div>
+<div class="book-author">Inma Aguilera</div>
+<div class="book-editorial">Ediciones B</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-la-hija-del-joyero%2F9788466685016%2F18209569" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788466685016&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="cambiar el agua de las flores valérie perrin duomo ediciones cambiar el agua de las flores valerie perrin duomo ediciones">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9791388/979138804222.gif" alt="Portada de Cambiar el agua de las flores" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Cambiar el agua de las flores</div>
+<div class="book-info">
+<div class="book-title">Cambiar el agua de las flores</div>
+<div class="book-author">Valérie Perrin</div>
+<div class="book-editorial">Duomo ediciones</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-cambiar-el-agua-de-las-flores%2F9791388042225%2F18148959" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9791388042225&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="otros" data-search="murdle: resuelve el crimen g. t. karber temas de hoy murdle: resuelve el crimen g. t. karber temas de hoy">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9791387/979138786945.gif" alt="Portada de Murdle: Resuelve el crimen" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Murdle: Resuelve el crimen</div>
+<div class="book-info">
+<div class="book-title">Murdle: Resuelve el crimen</div>
+<div class="book-author">G. T. Karber</div>
+<div class="book-editorial">Temas de Hoy</div>
+<div class="book-genre">Otros</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-murdle-resuelve-el-crimen%2F9791387869458%2F17537801" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9791387869458&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="las cabras pilar asuero altamarea las cabras pilar asuero altamarea">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788410/978841043532.gif" alt="Portada de Las cabras" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Las cabras</div>
+<div class="book-info">
+<div class="book-title">Las cabras</div>
+<div class="book-author">Pilar Asuero</div>
+<div class="book-editorial">Altamarea</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-las-cabras%2F9788410435322%2F17165209" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788410435322&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="la intriga del funeral inconveniente eduardo mendoza seix barral la intriga del funeral inconveniente eduardo mendoza seix barral">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788432/978843224974.gif" alt="Portada de La intriga del funeral inconveniente" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">La intriga del funeral inconveniente</div>
+<div class="book-info">
+<div class="book-title">La intriga del funeral inconveniente</div>
+<div class="book-author">Eduardo Mendoza</div>
+<div class="book-editorial">Seix Barral</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-la-intriga-del-funeral-inconveniente%2F9788432249747%2F17937202" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788432249747&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="la península de las casas vacías david uclés siruela la peninsula de las casas vacias david ucles siruela">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788419/978841994231.gif" alt="Portada de La península de las casas vacías" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">La península de las casas vacías</div>
+<div class="book-info">
+<div class="book-title">La península de las casas vacías</div>
+<div class="book-author">David Uclés</div>
+<div class="book-editorial">Siruela</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-la-peninsula-de-las-casas-vacias%2F9788419942319%2F15864396" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788419942319&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="la asistenta freida mcfadden suma de letras la asistenta freida mcfadden suma de letras">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788491/978849129428.gif" alt="Portada de La asistenta" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">La asistenta</div>
+<div class="book-info">
+<div class="book-title">La asistenta</div>
+<div class="book-author">Freida McFadden</div>
+<div class="book-editorial">Suma de Letras</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-la-asistenta%2F9788491294283%2F13931484" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788491294283&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+</div>
+</section>
+<section class="books-month">
+<h2 class="books-month-title">En la lista hasta agosto de 2026</h2>
+<div class="books-grid">
+<div class="book-card" data-genero="comic y manga" data-search="spiderman/superman 1 varios autores panini españa spiderman/superman 1 varios autores panini espana">
+
+<div class="book-cover-placeholder" style="">Spiderman/Superman 1</div>
+<div class="book-info">
+<div class="book-title">Spiderman/Superman 1</div>
+<div class="book-author">Varios autores</div>
+<div class="book-editorial">Panini España</div>
+<div class="book-genre">Cómic y manga</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2F%3Fquery%3D9791370139841" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9791370139841&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="comic y manga" data-search="frieren 15 (edición especial) kanehito yamada norma editorial frieren 15 (edicion especial) kanehito yamada norma editorial">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788467/978846798449.gif" alt="Portada de Frieren 15 (edición especial)" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Frieren 15 (edición especial)</div>
+<div class="book-info">
+<div class="book-title">Frieren 15 (edición especial)</div>
+<div class="book-author">Kanehito Yamada</div>
+<div class="book-editorial">Norma Editorial</div>
+<div class="book-genre">Cómic y manga</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2F%3Fquery%3D9788467984491" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788467984491&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="otros" data-search="cuaderno blackie books. vol. 15 cristobal fortunez blackie books cuaderno blackie books. vol. 15 cristobal fortunez blackie books">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9791387/979138774836.gif" alt="Portada de Cuaderno Blackie Books. Vol. 15" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Cuaderno Blackie Books. Vol. 15</div>
+<div class="book-info">
+<div class="book-title">Cuaderno Blackie Books. Vol. 15</div>
+<div class="book-author">Cristobal Fortunez</div>
+<div class="book-editorial">Blackie Books</div>
+<div class="book-genre">Otros</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-cuaderno-blackie-books-vol-15%2F9791387748364%2F18213206" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9791387748364&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="la cámara de las maravillas maría oruña plaza &amp; janés la camara de las maravillas maria oruna plaza &amp; janes">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788401/978840103863.gif" alt="Portada de La cámara de las maravillas" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">La cámara de las maravillas</div>
+<div class="book-info">
+<div class="book-title">La cámara de las maravillas</div>
+<div class="book-author">María Oruña</div>
+<div class="book-editorial">Plaza &amp; Janés</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-la-camara-de-las-maravillas%2F9788401038631%2F18147364" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788401038631&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="la víspera manuel jabois alfaguara la vispera manuel jabois alfaguara">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788410/978841029988.gif" alt="Portada de La víspera" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">La víspera</div>
+<div class="book-info">
+<div class="book-title">La víspera</div>
+<div class="book-author">Manuel Jabois</div>
+<div class="book-editorial">Alfaguara</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-la-vispera%2F9788410299887%2F17140573" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788410299887&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="maite fernando aramburu tusquets maite fernando aramburu tusquets">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788411/978841107748.gif" alt="Portada de Maite" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Maite</div>
+<div class="book-info">
+<div class="book-title">Maite</div>
+<div class="book-author">Fernando Aramburu</div>
+<div class="book-editorial">Tusquets</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-maite%2F9788411077484%2F17848082" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788411077484&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="llevará tu nombre sonsoles ónega planeta llevara tu nombre sonsoles onega planeta">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788408/978840831524.gif" alt="Portada de Llevará tu nombre" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Llevará tu nombre</div>
+<div class="book-info">
+<div class="book-title">Llevará tu nombre</div>
+<div class="book-author">Sonsoles Ónega</div>
+<div class="book-editorial">Planeta</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-llevara-tu-nombre%2F9788408315247%2F17693131" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788408315247&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="el sótano roberto leal espasa el sotano roberto leal espasa">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788467/978846708239.gif" alt="Portada de El sótano" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">El sótano</div>
+<div class="book-info">
+<div class="book-title">El sótano</div>
+<div class="book-author">Roberto Leal</div>
+<div class="book-editorial">Espasa</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-el-sotano%2F9788467082395%2F18030980" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788467082395&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="la paciente silenciosa alex michaelides debolsillo la paciente silenciosa alex michaelides debolsillo">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788466/978846635193.gif" alt="Portada de La paciente silenciosa" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">La paciente silenciosa</div>
+<div class="book-info">
+<div class="book-title">La paciente silenciosa</div>
+<div class="book-author">Alex Michaelides</div>
+<div class="book-editorial">Debolsillo</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-la-paciente-silenciosa%2F9788466351935%2F12731000" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788466351935&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="ensayo" data-search="todos los hombres de sánchez ketty garat deusto todos los hombres de sanchez ketty garat deusto">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788423/978842344007.gif" alt="Portada de Todos los hombres de Sánchez" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Todos los hombres de Sánchez</div>
+<div class="book-info">
+<div class="book-title">Todos los hombres de Sánchez</div>
+<div class="book-author">Ketty Garat</div>
+<div class="book-editorial">Deusto</div>
+<div class="book-genre">Ensayo</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-todos-los-hombres-de-sanchez%2F9788423440078%2F17994977" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788423440078&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="el último secreto dan brown planeta el ultimo secreto dan brown planeta">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788408/978840830686.gif" alt="Portada de El último secreto" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">El último secreto</div>
+<div class="book-info">
+<div class="book-title">El último secreto</div>
+<div class="book-author">Dan Brown</div>
+<div class="book-editorial">Planeta</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-el-ultimo-secreto%2F9788408306863%2F16922940" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788408306863&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="comic y manga" data-search="los diarios de la boticaria 15 (edición especial) nekokurage hyuganatsu devir iberia los diarios de la boticaria 15 (edicion especial) nekokurage hyuganatsu devir iberia">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9791387/979138788583.gif" alt="Portada de Los diarios de la boticaria 15 (edición especial)" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Los diarios de la boticaria 15 (edición especial)</div>
+<div class="book-info">
+<div class="book-title">Los diarios de la boticaria 15 (edición especial)</div>
+<div class="book-author">Nekokurage Hyuganatsu</div>
+<div class="book-editorial">Devir Iberia</div>
+<div class="book-genre">Cómic y manga</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2F%3Fquery%3D9791387885830" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9791387885830&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="comic y manga" data-search="berserk. master edition 1 kentaro miura panini españa berserk. master edition 1 kentaro miura panini espana">
+
+<div class="book-cover-placeholder" style="">Berserk. Master Edition 1</div>
+<div class="book-info">
+<div class="book-title">Berserk. Master Edition 1</div>
+<div class="book-author">Kentaro Miura</div>
+<div class="book-editorial">Panini España</div>
+<div class="book-genre">Cómic y manga</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2F%3Fquery%3D9791370136383" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9791370136383&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="comic y manga" data-search="heartstopper 6. entrelazados alice oseman crossbooks heartstopper 6. entrelazados alice oseman crossbooks">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788408/978840832307.gif" alt="Portada de Heartstopper 6. Entrelazados" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Heartstopper 6. Entrelazados</div>
+<div class="book-info">
+<div class="book-title">Heartstopper 6. Entrelazados</div>
+<div class="book-author">Alice Oseman</div>
+<div class="book-editorial">Crossbooks</div>
+<div class="book-genre">Cómic y manga</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-heartstopper-6-entrelazados%2F9788408323075%2F18175491" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788408323075&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="el baile de las criadas marta platel planeta el baile de las criadas marta platel planeta">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788408/978840832276.gif" alt="Portada de El baile de las criadas" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">El baile de las criadas</div>
+<div class="book-info">
+<div class="book-title">El baile de las criadas</div>
+<div class="book-author">Marta Platel</div>
+<div class="book-editorial">Planeta</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-el-baile-de-las-criadas-premio-fernando-lara-2026%2F9788408322764%2F18212715" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788408322764&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="mujeres elegantes milena busquets lumen mujeres elegantes milena busquets lumen">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788426/978842643432.gif" alt="Portada de Mujeres elegantes" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Mujeres elegantes</div>
+<div class="book-info">
+<div class="book-title">Mujeres elegantes</div>
+<div class="book-author">Milena Busquets</div>
+<div class="book-editorial">Lumen</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-mujeres-elegantes%2F9788426434326%2F18013490" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788426434326&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="ríete de las bodas megan maxwell espasa riete de las bodas megan maxwell espasa">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788467/978846708264.gif" alt="Portada de Ríete de las bodas" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Ríete de las bodas</div>
+<div class="book-info">
+<div class="book-title">Ríete de las bodas</div>
+<div class="book-author">Megan Maxwell</div>
+<div class="book-editorial">Espasa</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-riete-de-las-bodas%2F9788467082647%2F18067554" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788467082647&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="comic y manga" data-search="el viaje paco roca astiberri ediciones el viaje paco roca astiberri ediciones">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9791387/979138792726.gif" alt="Portada de El viaje" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">El viaje</div>
+<div class="book-info">
+<div class="book-title">El viaje</div>
+<div class="book-author">Paco Roca</div>
+<div class="book-editorial">Astiberri Ediciones</div>
+<div class="book-genre">Cómic y manga</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-el-viaje%2F9791387927264%2F18136772" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9791387927264&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+</div>
+</section>
+<section class="books-month">
+<h2 class="books-month-title">En la lista hasta julio de 2026</h2>
+<div class="books-grid">
+<div class="book-card" data-genero="narrativa" data-search="carl el mazmorrero (vol. 1) matt dinniman nova carl el mazmorrero (vol. 1) matt dinniman nova">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788410/978841046613.gif" alt="Portada de Carl el Mazmorrero (Vol. 1)" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Carl el Mazmorrero (Vol. 1)</div>
+<div class="book-info">
+<div class="book-title">Carl el Mazmorrero (Vol. 1)</div>
+<div class="book-author">Matt Dinniman</div>
+<div class="book-editorial">Nova</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-carl-el-mazmorrero-carl-el-mazmorrero-1%2F9788410466135%2F16927241" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788410466135&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="comic y manga" data-search="carl el mazmorrero. la novela gráfica, vol. 1 varios autores norma editorial carl el mazmorrero. la novela grafica, vol. 1 varios autores norma editorial">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788467/978846798440.gif" alt="Portada de Carl el Mazmorrero. La novela gráfica, vol. 1" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Carl el Mazmorrero. La novela gráfica, vol. 1</div>
+<div class="book-info">
+<div class="book-title">Carl el Mazmorrero. La novela gráfica, vol. 1</div>
+<div class="book-author">Varios autores</div>
+<div class="book-editorial">Norma Editorial</div>
+<div class="book-genre">Cómic y manga</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-carl-el-mazmorrero-la-novela-grafica-vol-1%2F9788467984408%2F18265840" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788467984408&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="la mascarada del carnicero (carl el mazmorrero 5) matt dinniman nova la mascarada del carnicero (carl el mazmorrero 5) matt dinniman nova">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788410/978841046638.gif" alt="Portada de La mascarada del carnicero (Carl el Mazmorrero 5)" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">La mascarada del carnicero (Carl el Mazmorrero 5)</div>
+<div class="book-info">
+<div class="book-title">La mascarada del carnicero (Carl el Mazmorrero 5)</div>
+<div class="book-author">Matt Dinniman</div>
+<div class="book-editorial">Nova</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-la-mascarada-del-carnicero-carl-el-mazmorrero-5%2F9788410466388%2F18085911" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788410466388&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="rojo sangre s.t. abby contraluz editorial rojo sangre s.t. abby contraluz editorial">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9791387/979138781058.gif" alt="Portada de Rojo sangre" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Rojo sangre</div>
+<div class="book-info">
+<div class="book-title">Rojo sangre</div>
+<div class="book-author">S.T. Abby</div>
+<div class="book-editorial">Contraluz Editorial</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-rojo-sangre-serie-mindfck-5%2F9791387810580%2F17840748" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9791387810580&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="comic y manga" data-search="kagurabachi 5 takeru hokazono planeta cómic kagurabachi 5 takeru hokazono planeta comic">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9791388/979138810033.gif" alt="Portada de Kagurabachi 5" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Kagurabachi 5</div>
+<div class="book-info">
+<div class="book-title">Kagurabachi 5</div>
+<div class="book-author">Takeru Hokazono</div>
+<div class="book-editorial">Planeta Cómic</div>
+<div class="book-genre">Cómic y manga</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2F%3Fquery%3D9791388100338" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9791388100338&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="ensayo" data-search="la respuesta juan luis arsuaga destino la respuesta juan luis arsuaga destino">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788423/978842336989.gif" alt="Portada de La respuesta" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">La respuesta</div>
+<div class="book-info">
+<div class="book-title">La respuesta</div>
+<div class="book-author">Juan Luis Arsuaga</div>
+<div class="book-editorial">Destino</div>
+<div class="book-genre">Ensayo</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-la-respuesta%2F9788423369898%2F17994963" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788423369898&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="la piel hembra elaine vilar madruga editorial barrett la piel hembra elaine vilar madruga editorial barrett">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788418/978841869059.gif" alt="Portada de La piel hembra" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">La piel hembra</div>
+<div class="book-info">
+<div class="book-title">La piel hembra</div>
+<div class="book-author">Elaine Vilar Madruga</div>
+<div class="book-editorial">Editorial Barrett</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-la-piel-hembra%2F9788418690594%2F18222311" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788418690594&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="amiga mía raquel congosto blackie books amiga mia raquel congosto blackie books">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788410/978841032392.gif" alt="Portada de Amiga mía" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Amiga mía</div>
+<div class="book-info">
+<div class="book-title">Amiga mía</div>
+<div class="book-author">Raquel Congosto</div>
+<div class="book-editorial">Blackie Books</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-amiga-mia%2F9788410323926%2F16943487" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788410323926&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="comic y manga" data-search="persépolis marjane satrapi reservoir books persepolis marjane satrapi reservoir books">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788417/978841791014.gif" alt="Portada de Persépolis" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Persépolis</div>
+<div class="book-info">
+<div class="book-title">Persépolis</div>
+<div class="book-author">Marjane Satrapi</div>
+<div class="book-editorial">Reservoir Books</div>
+<div class="book-genre">Cómic y manga</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-persepolis%2F9788417910143%2F10098418" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788417910143&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="mentira juan gómez-jurado ediciones b mentira juan gomez-jurado ediciones b">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788466/978846668308.gif" alt="Portada de Mentira" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Mentira</div>
+<div class="book-info">
+<div class="book-title">Mentira</div>
+<div class="book-author">Juan Gómez-Jurado</div>
+<div class="book-editorial">Ediciones B</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-mentira%2F9788466683081%2F17721435" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788466683081&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+</div>
+</section>
+<section class="books-month">
+<h2 class="books-month-title">En la lista hasta junio de 2026</h2>
+<div class="books-grid">
+<div class="book-card" data-genero="ensayo" data-search="magnifica humanitas papa león xiv editorial san pablo magnifica humanitas papa leon xiv editorial san pablo">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788428/978842857569.gif" alt="Portada de Magnifica humanitas" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Magnifica humanitas</div>
+<div class="book-info">
+<div class="book-title">Magnifica humanitas</div>
+<div class="book-author">Papa León XIV</div>
+<div class="book-editorial">Editorial San Pablo</div>
+<div class="book-genre">Ensayo</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-magnifica-humanitas%2F9788428575690%2F18236651" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788428575690&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="la ciudad de las luces muertas david uclés destino la ciudad de las luces muertas david ucles destino">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788423/978842336922.gif" alt="Portada de La ciudad de las luces muertas" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">La ciudad de las luces muertas</div>
+<div class="book-info">
+<div class="book-title">La ciudad de las luces muertas</div>
+<div class="book-author">David Uclés</div>
+<div class="book-editorial">Destino</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-la-ciudad-de-las-luces-muertas-premio-nadal-2026%2F9788423369225%2F17858395" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788423369225&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="punto de araña nerea pallares libros del asteroide punto de arana nerea pallares libros del asteroide">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788410/978841017889.gif" alt="Portada de Punto de araña" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Punto de araña</div>
+<div class="book-info">
+<div class="book-title">Punto de araña</div>
+<div class="book-author">Nerea Pallares</div>
+<div class="book-editorial">Libros del Asteroide</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-punto-de-arana%2F9788410178892%2F17843583" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788410178892&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="ensayo" data-search="mujeres de hierro boticaria garcía planeta mujeres de hierro boticaria garcia planeta">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788408/978840832071.gif" alt="Portada de Mujeres de hierro" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Mujeres de hierro</div>
+<div class="book-info">
+<div class="book-title">Mujeres de hierro</div>
+<div class="book-author">Boticaria García</div>
+<div class="book-editorial">Planeta</div>
+<div class="book-genre">Ensayo</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-mujeres-de-hierro%2F9788408320715%2F18074605" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788408320715&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="el detalle jesus carrasco seix barral el detalle jesus carrasco seix barral">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788432/978843224993.gif" alt="Portada de El detalle" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">El detalle</div>
+<div class="book-info">
+<div class="book-title">El detalle</div>
+<div class="book-author">Jesus Carrasco</div>
+<div class="book-editorial">Seix Barral</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-el-detalle%2F9788432249938%2F17995004" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788432249938&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="comic y manga" data-search="atelier of witch hat 3 (edición grimorio) kamome shirahama milky way ediciones atelier of witch hat 3 (edicion grimorio) kamome shirahama milky way ediciones">
+
+<div class="book-cover-placeholder" style="">Atelier of Witch Hat 3 (edición Grimorio)</div>
+<div class="book-info">
+<div class="book-title">Atelier of Witch Hat 3 (edición Grimorio)</div>
+<div class="book-author">Kamome Shirahama</div>
+<div class="book-editorial">Milky Way Ediciones</div>
+<div class="book-genre">Cómic y manga</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2F%3Fquery%3D9791388055522" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9791388055522&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="historias de fantasmas siri hustvedt seix barral historias de fantasmas siri hustvedt seix barral">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788432/978843224980.gif" alt="Portada de Historias de fantasmas" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Historias de fantasmas</div>
+<div class="book-info">
+<div class="book-title">Historias de fantasmas</div>
+<div class="book-author">Siri Hustvedt</div>
+<div class="book-editorial">Seix Barral</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-historias-de-fantasmas%2F9788432249808%2F17994998" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788432249808&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="ensayo" data-search="hernán cortés. encuentro y conquista juan miguel zunzunegui la esfera de los libros hernan cortes. encuentro y conquista juan miguel zunzunegui la esfera de los libros">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788410/978841094323.gif" alt="Portada de Hernán Cortés. Encuentro y conquista" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Hernán Cortés. Encuentro y conquista</div>
+<div class="book-info">
+<div class="book-title">Hernán Cortés. Encuentro y conquista</div>
+<div class="book-author">Juan Miguel Zunzunegui</div>
+<div class="book-editorial">La Esfera de los Libros</div>
+<div class="book-genre">Ensayo</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-hernan-cortes-encuentro-y-conquista%2F9788410943230%2F18056308" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788410943230&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="ensayo" data-search="dame veneno que quiero vivir leticia sala bufill anagrama dame veneno que quiero vivir leticia sala bufill anagrama">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788433/978843394961.gif" alt="Portada de Dame veneno que quiero vivir" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Dame veneno que quiero vivir</div>
+<div class="book-info">
+<div class="book-title">Dame veneno que quiero vivir</div>
+<div class="book-author">Leticia Sala Bufill</div>
+<div class="book-editorial">Anagrama</div>
+<div class="book-genre">Ensayo</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-dame-veneno-que-quiero-vivir%2F9788433949615%2F18032637" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788433949615&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="antes de que todo cambie manel loureiro planeta antes de que todo cambie manel loureiro planeta">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788408/978840831996.gif" alt="Portada de Antes de que todo cambie" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Antes de que todo cambie</div>
+<div class="book-info">
+<div class="book-title">Antes de que todo cambie</div>
+<div class="book-author">Manel Loureiro</div>
+<div class="book-editorial">Planeta</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-antes-de-que-todo-cambie%2F9788408319962%2F17994829" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788408319962&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+</div>
+</section>
+<section class="books-month">
+<h2 class="books-month-title">En la lista hasta mayo de 2026</h2>
+<div class="books-grid">
+<div class="book-card" data-genero="comic y manga" data-search="nana 7 ai yazawa planeta cómic nana 7 ai yazawa planeta comic">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9791387/979138791947.gif" alt="Portada de Nana 7" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Nana 7</div>
+<div class="book-info">
+<div class="book-title">Nana 7</div>
+<div class="book-author">Ai Yazawa</div>
+<div class="book-editorial">Planeta Cómic</div>
+<div class="book-genre">Cómic y manga</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2F%3Fquery%3D9791387919474" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9791387919474&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="mamá está dormida máximo huerta planeta mama esta dormida maximo huerta planeta">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788408/978840831413.gif" alt="Portada de Mamá está dormida" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Mamá está dormida</div>
+<div class="book-info">
+<div class="book-title">Mamá está dormida</div>
+<div class="book-author">Máximo Huerta</div>
+<div class="book-editorial">Planeta</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-mama-esta-dormida%2F9788408314134%2F17648120" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788408314134&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="culpa vuestra (culpables 4) mercedes ron montena culpa vuestra (culpables 4) mercedes ron montena">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9791387/979138792451.gif" alt="Portada de Culpa vuestra (Culpables 4)" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Culpa vuestra (Culpables 4)</div>
+<div class="book-info">
+<div class="book-title">Culpa vuestra (Culpables 4)</div>
+<div class="book-author">Mercedes Ron</div>
+<div class="book-editorial">Montena</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-culpa-vuestra-culpables-4%2F9791387924515%2F17996077" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9791387924515&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="ensayo" data-search="enviado especial. una biografía de guerra arturo pérez-reverte alfaguara enviado especial. una biografia de guerra arturo perez-reverte alfaguara">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788420/978842047007.gif" alt="Portada de Enviado especial. Una biografía de guerra" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Enviado especial. Una biografía de guerra</div>
+<div class="book-info">
+<div class="book-title">Enviado especial. Una biografía de guerra</div>
+<div class="book-author">Arturo Pérez-Reverte</div>
+<div class="book-editorial">Alfaguara</div>
+<div class="book-genre">Ensayo</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-enviado-especial%2F9788420470078%2F17958635" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788420470078&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="una niña buena elísabet benavent suma de letras una nina buena elisabet benavent suma de letras">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788491/978849129689.gif" alt="Portada de Una niña buena" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Una niña buena</div>
+<div class="book-info">
+<div class="book-title">Una niña buena</div>
+<div class="book-author">Elísabet Benavent</div>
+<div class="book-editorial">Suma de Letras</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-una-nina-buena%2F9788491296898%2F17896884" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788491296898&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="comic y manga" data-search="solo leveling 14 chugong norma editorial solo leveling 14 chugong norma editorial">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788467/978846798265.gif" alt="Portada de Solo Leveling 14" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Solo Leveling 14</div>
+<div class="book-info">
+<div class="book-title">Solo Leveling 14</div>
+<div class="book-author">Chugong</div>
+<div class="book-editorial">Norma Editorial</div>
+<div class="book-genre">Cómic y manga</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2F%3Fquery%3D9788467982657" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788467982657&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="ensayo" data-search="cuando el mundo duerme. historias, palabras y heridas de palestina francesca albanese galaxia gutenberg cuando el mundo duerme. historias, palabras y heridas de palestina francesca albanese galaxia gutenberg">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9791388/979138801905.gif" alt="Portada de Cuando el mundo duerme. Historias, palabras y heridas de Palestina" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Cuando el mundo duerme. Historias, palabras y heridas de Palestina</div>
+<div class="book-info">
+<div class="book-title">Cuando el mundo duerme. Historias, palabras y heridas de Palestina</div>
+<div class="book-author">Francesca Albanese</div>
+<div class="book-editorial">Galaxia Gutenberg</div>
+<div class="book-genre">Ensayo</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-cuando-el-mundo-duerme%2F9791388019050%2F17827566" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9791388019050&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="ensayo" data-search="el periódico de la democracia javier cercas random house el periodico de la democracia javier cercas random house">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788439/978843974716.gif" alt="Portada de El periódico de la democracia" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">El periódico de la democracia</div>
+<div class="book-info">
+<div class="book-title">El periódico de la democracia</div>
+<div class="book-author">Javier Cercas</div>
+<div class="book-editorial">Random House</div>
+<div class="book-genre">Ensayo</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-el-periodico-de-la-democracia%2F9788439747161%2F17970815" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788439747161&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="el portal de los dioses ferales (carl el mazmorrero 4) matt dinniman nova el portal de los dioses ferales (carl el mazmorrero 4) matt dinniman nova">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788410/978841046636.gif" alt="Portada de El portal de los dioses ferales (Carl el Mazmorrero 4)" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">El portal de los dioses ferales (Carl el Mazmorrero 4)</div>
+<div class="book-info">
+<div class="book-title">El portal de los dioses ferales (Carl el Mazmorrero 4)</div>
+<div class="book-author">Matt Dinniman</div>
+<div class="book-editorial">Nova</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-el-portal-de-los-dioses-ferales-carl-el-mazmorrero-4%2F9788410466364%2F17958619" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788410466364&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="vera, una historia de amor juan del val planeta vera, una historia de amor juan del val planeta">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788408/978840831161.gif" alt="Portada de Vera, una historia de amor" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Vera, una historia de amor</div>
+<div class="book-info">
+<div class="book-title">Vera, una historia de amor</div>
+<div class="book-author">Juan del Val</div>
+<div class="book-editorial">Planeta</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-vera-una-historia-de-amor-premio-planeta-2025%2F9788408311614%2F17546791" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788408311614&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="querida debbie freida mcfadden suma de letras querida debbie freida mcfadden suma de letras">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9791387/979138751242.gif" alt="Portada de Querida Debbie" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Querida Debbie</div>
+<div class="book-info">
+<div class="book-title">Querida Debbie</div>
+<div class="book-author">Freida McFadden</div>
+<div class="book-editorial">Suma de Letras</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-querida-debbie%2F9791387512422%2F17955823" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9791387512422&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="la chica más lista que conozco sara barquinero lumen la chica mas lista que conozco sara barquinero lumen">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788426/978842643319.gif" alt="Portada de La chica más lista que conozco" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">La chica más lista que conozco</div>
+<div class="book-info">
+<div class="book-title">La chica más lista que conozco</div>
+<div class="book-author">Sara Barquinero</div>
+<div class="book-editorial">Lumen</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-la-chica-mas-lista-que-conozco%2F9788426433190%2F17720435" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788426433190&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="nunca estuviste solo albert espinosa grijalbo nunca estuviste solo albert espinosa grijalbo">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788425/978842536874.gif" alt="Portada de Nunca estuviste solo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Nunca estuviste solo</div>
+<div class="book-info">
+<div class="book-title">Nunca estuviste solo</div>
+<div class="book-author">Albert Espinosa</div>
+<div class="book-editorial">Grijalbo</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-nunca-estuviste-solo%2F9788425368745%2F17911612" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788425368745&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="el amo (jotadé 2) santiago díaz alfaguara el amo (jotade 2) santiago diaz alfaguara">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788420/978842047928.gif" alt="Portada de El amo (Jotadé 2)" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">El amo (Jotadé 2)</div>
+<div class="book-info">
+<div class="book-title">El amo (Jotadé 2)</div>
+<div class="book-author">Santiago Díaz</div>
+<div class="book-editorial">Alfaguara</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-el-amo-jotade-2%2F9788420479286%2F17665605" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788420479286&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="hamnet maggie o'farrell libros del asteroide hamnet maggie o'farrell libros del asteroide">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788417/978841797758.gif" alt="Portada de Hamnet" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Hamnet</div>
+<div class="book-info">
+<div class="book-title">Hamnet</div>
+<div class="book-author">Maggie O'Farrell</div>
+<div class="book-editorial">Libros del Asteroide</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-hamnet%2F9788417977580%2F12134635" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788417977580&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+</div>
+</section>
+<section class="books-month">
+<h2 class="books-month-title">En la lista hasta abril de 2026</h2>
+<div class="books-grid">
+<div class="book-card" data-genero="ensayo" data-search="alzar el duelo paz padilla harpercollins alzar el duelo paz padilla harpercollins">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788410/978841064581.gif" alt="Portada de Alzar el duelo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">Alzar el duelo</div>
+<div class="book-info">
+<div class="book-title">Alzar el duelo</div>
+<div class="book-author">Paz Padilla</div>
+<div class="book-editorial">HarperCollins</div>
+<div class="book-genre">Ensayo</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-alzar-el-duelo%2F9788410645813%2F17973371" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788410645813&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="la mejor edad luis garcía montero tusquets la mejor edad luis garcia montero tusquets">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788411/978841107772.gif" alt="Portada de La mejor edad" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">La mejor edad</div>
+<div class="book-info">
+<div class="book-title">La mejor edad</div>
+<div class="book-author">Luis García Montero</div>
+<div class="book-editorial">Tusquets</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-la-mejor-edad%2F9788411077729%2F17937144" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788411077729&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+<div class="book-card" data-genero="narrativa" data-search="el profeta josé maría zavala ediciones b el profeta jose maria zavala ediciones b">
+<img class="book-cover" src="https://static.cegal.es/imagenes/marcadas/9788466/978846668277.gif" alt="Portada de El profeta" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="book-cover-placeholder" style="display:none">El profeta</div>
+<div class="book-info">
+<div class="book-title">El profeta</div>
+<div class="book-author">José María Zavala</div>
+<div class="book-editorial">Ediciones B</div>
+<div class="book-genre">Narrativa</div>
+<a class="book-search-btn" href="https://www.awin1.com/cread.php?awinmid=21491&amp;awinaffid=3033279&amp;clickref=letras-libros&amp;ued=https%3A%2F%2Fwww.casadellibro.com%2Flibro-el-profeta%2F9788466682770%2F17208983" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>
+<a class="book-search-btn book-amazon-btn" href="https://www.amazon.es/s?k=9788466682770&amp;i=stripbooks&amp;tag=letrasespanol-21" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>
+</div>
+</div>
+</div>
+</section>
+<!-- LIBROS-FIN -->
+<div class="empty" id="no-results" style="display:none">No hay libros con esa búsqueda</div>
 </div>
 </main>
 
@@ -530,9 +1844,6 @@ footer a:hover{color:var(--ink)}
 const hoy = new Date();
 document.getElementById('fecha-hoy').textContent = hoy.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 
-// Datos de libros — actualizados automáticamente por el workflow
-const LIBROS_BASE = [{"titulo":"Cosamala","autor":"Alana S. Portero","editorial":"Seix Barral","genero":"Narrativa","fecha":"12/2026","portada":"https://static.cegal.es/imagenes/marcadas/9788432/978843225143.gif","descripcion":"Novela gótica y lorquiana que convierte un crimen real de la guerra civil en historia de brujas."},{"titulo":"La hora antes del alba","autor":"Isabel Allende","editorial":"Editorial Planeta","genero":"Narrativa","fecha":"12/2026","portada":"https://static.cegal.es/imagenes/marcadas/9788408/978840832883.gif","descripcion":"Nueva novela de Isabel Allende. Historia mágica y luminosa ambientada en un país bajo dictadura."},{"titulo":"EVANGELIO 2027 (EDIBESA)","autor":"Carlos G del Cerro / Jose Luis Alvarez","editorial":"EDIBESA","genero":"Otro","fecha":"12/2026","portada":"https://static.cegal.es/imagenes/marcadas/9788419/978841964087.gif","descripcion":"Evangelio con los Papas León XIV, Francisco y Benedicto XVI."},{"titulo":"Espinas en el aire","autor":"Javier Castillo","editorial":"SUMA","genero":"Narrativa","fecha":"12/2026","portada":"https://static.cegal.es/imagenes/marcadas/9788491/978849129602.gif","descripcion":"Thriller del fenómeno internacional Javier Castillo. Furiosamente adictiva según Vanity Fair."},{"titulo":"Todas las noches, todas las ciudades","autor":"Dolores Redondo","editorial":"Ediciones Destino","genero":"Narrativa","fecha":"12/2026","portada":"https://static.cegal.es/imagenes/marcadas/9788423/978842337050.gif","descripcion":"Nueva novela de Dolores Redondo sobre un escritor interrogado por crímenes de sus historias."},{"titulo":"La hipótesis más peligrosa","autor":"Arturo Pérez-Reverte","editorial":"ALFAGUARA","genero":"Narrativa","fecha":"12/2026","portada":"https://static.cegal.es/imagenes/marcadas/9791387/979138784600.gif","descripcion":"Novela de viaje e iniciación de Arturo Pérez-Reverte. Historia sobre hipótesis y creencias."},{"titulo":"Murdoku: 80 acertijos de lógica y asesinatos","autor":"Manuel Garand","editorial":"Ediciones Temas de Hoy","genero":"Otro","fecha":"12/2026","portada":"https://static.cegal.es/imagenes/marcadas/9791387/979138786938.gif","descripcion":"Libro viral de rompecabezas: asesinatos, lógica y sudokus combinados."},{"titulo":"EVANGELIO 2027 (EDIBESA) LETRA GRANDE","autor":"Carlos G del Cerro / Jose Luis Alvarez","editorial":"EDIBESA","genero":"Otro","fecha":"12/2026","portada":"https://static.cegal.es/imagenes/marcadas/9788419/978841964088.gif","descripcion":"Evangelio con los Papas León XIV, Francisco y Benedicto XVI en letra grande."},{"titulo":"Íntimo","autor":"Isabel Díaz Ayuso","editorial":"Editorial Planeta","genero":"Ensayo","fecha":"12/2026","portada":"https://static.cegal.es/imagenes/marcadas/9788408/978840833125.gif","descripcion":"Autobiografía donde la autora repasa su vida a través de lugares significativos."},{"titulo":"La madre","autor":"José María Zavala","editorial":"B","genero":"Narrativa","fecha":"12/2026","portada":"https://static.cegal.es/imagenes/marcadas/9788466/978846668536.gif","descripcion":"Gran novela de María de Nazaret. Historia de fe, maternidad y perdón en el siglo I."},{"titulo":"Un día en la vida de Clarita","autor":"Rosa Montero","editorial":"ALFAGUARA","genero":"Narrativa","fecha":"12/2026","portada":"https://static.cegal.es/imagenes/marcadas/9791387/979138797534.gif","descripcion":"Nueva novela de Rosa Montero. Nadie la veía hasta que algo obligó a mirarla."},{"titulo":"Taco Calendario del Corazón de Jesús - Clásico - 2027","autor":"VV.","editorial":"Ediciones Mensajero, S.A.","genero":"Otro","fecha":"12/2026","portada":"https://static.cegal.es/imagenes/marcadas/9788427/978842715055.gif","descripcion":"Calendario con santoral, devociones, fases lunares, citas y reflexiones. 140 años."},{"titulo":"Koljós","autor":"Emmanuel Carrère","editorial":"Editorial Anagrama S.A.U.","genero":"Narrativa","fecha":"02/2025","portada":"https://static.cegal.es/imagenes/marcadas/9788433/978843394909.gif","descripcion":"Libro íntimo sobre historia familiar e historia de los siglos XX y XXI combinadas."},{"titulo":"El viaje","autor":"Eloy Moreno","editorial":"B","genero":"Narrativa","fecha":"12/2026","portada":"https://static.cegal.es/imagenes/marcadas/9788466/978846668538.gif","descripcion":"Novela donde el lector decide. Sin descripción oficial por respeto al silencio."},{"titulo":"Corona Nostra","autor":"Nieves Concostrina","editorial":"LA ESFERA DE LOS LIBROS, S.L.","genero":"Historia","fecha":"12/2026","portada":"https://static.cegal.es/imagenes/marcadas/9788410/978841094417.gif","descripcion":"De Felipe VI a Felipe V. Historia de la dinastía Borbón y sus contradicciones."},{"titulo":"Las gratitudes","autor":"Delphine de Vigan","editorial":"Editorial Anagrama S.A.U.","genero":"Narrativa","fecha":"12/2026","portada":"https://static.cegal.es/imagenes/marcadas/9788433/978843398083.gif","descripcion":"Novela sobre gratitud e importancia de dar gracias a quienes nos ayudan."},{"titulo":"El hijo del oligarca","autor":"Patrick Radden Keefe","editorial":"Seix Barral","genero":"Ensayo","fecha":"12/2026","portada":"https://static.cegal.es/imagenes/marcadas/9788432/978843225126.gif","descripcion":"Periodismo de investigación sobre impostor, tragedia familiar y corrupción."},{"titulo":"Principio, medio, fin","autor":"Valeria Luiselli","editorial":"Feltrinelli Editores","genero":"Narrativa","fecha":"12/2026","portada":"https://static.cegal.es/imagenes/marcadas/9791388/979138811100.gif","descripcion":"Novela luminosa que atraviesa tiempo, memoria y mitos sobre búsqueda de nuevo comienzo."},{"titulo":"El secreto mejor guardado del Gran Museo del Prado","autor":"Diego Arboleda Rodriguez","editorial":"Nórdica Libros","genero":"Infantil","fecha":"12/2026","portada":"https://static.cegal.es/imagenes/marcadas/9791388/979138830618.gif","descripcion":"Prisca descubre secretos del Museo del Prado mientras su madre trabaja como guía."},{"titulo":"Una familia moderna","autor":"Julia Navarro","editorial":"PLAZA & JANES","genero":"Narrativa","fecha":"09/2025","portada":"https://static.cegal.es/imagenes/marcadas/9788401/978840103379.gif","descripcion":"Novela sobre paso del tiempo, identidad y contradicciones de la vida contemporánea."}];
-
 let generoActivo = 'todos';
 
 function setGenero(genero, btn) {
@@ -543,8 +1854,8 @@ function setGenero(genero, btn) {
 }
 
 function filtrarLibros() {
-const texto = document.getElementById('search-libros').value.toLowerCase();
-const cards = document.querySelectorAll('#books-grid .book-card');
+const texto = document.getElementById('search-libros').value.toLowerCase().trim();
+const cards = document.querySelectorAll('#books-list .book-card');
 let visibleCount = 0;
 cards.forEach(card => {
 const genero = card.dataset.genero || '';
@@ -555,14 +1866,22 @@ const show = matchGenero && matchTexto;
 card.style.display = show ? '' : 'none';
 if (show) visibleCount++;
 });
+document.querySelectorAll('#books-list .books-month').forEach(s => {
+s.style.display = [...s.querySelectorAll('.book-card')].some(c => c.style.display !== 'none') ? '' : 'none';
+});
 const noResults = document.getElementById('no-results');
 if (noResults) noResults.style.display = visibleCount ? 'none' : '';
 }
 
 function calcStats() {
-document.getElementById('total-libros').textContent = LIBROS_BASE.length;
-const editoriales = [...new Set(LIBROS_BASE.map(l => l.editorial))];
-document.getElementById('total-editoriales').textContent = editoriales.length;
+const cards = [...document.querySelectorAll('#books-list .book-card')];
+document.getElementById('total-libros').textContent = cards.length;
+document.getElementById('total-editoriales').textContent = new Set(cards.map(c => c.querySelector('.book-editorial').textContent)).size;
+// Un género sin libros no se ofrece
+document.querySelectorAll('.filter-btn').forEach(b => {
+const g = (b.getAttribute('onclick').match(/'(\w+)'/) || [])[1];
+if (g !== 'todos' && !cards.some(c => c.dataset.genero.includes(g))) b.style.display = 'none';
+});
 }
 
 calcStats();

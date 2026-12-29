@@ -74,6 +74,13 @@ const PRUEBAS = [
     },
   },
   {
+    nombre: 'La lista de libros acumula y todos llevan enlace de afiliado',
+    ejecutar: () => {
+      const salida = execFileSync('node', [path.join(RAIZ, 'scripts/pruebas/libros-lista.test.js')], { encoding: 'utf8' });
+      return (salida.trim().split('\n').pop() || '').trim();
+    },
+  },
+  {
     nombre: 'Modo incremental del bot de concursos',
     ejecutar: () => {
       const salida = execFileSync('node', [path.join(RAIZ, 'scripts/pruebas/incremental.test.js')], { encoding: 'utf8' });

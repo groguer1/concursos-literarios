@@ -1,14 +1,10 @@
 const fs = require('fs');
 const https = require('https');
 const zlib = require('zlib');
+const { isbnDesdePortada, fusionar, pintar } = require('./lib/libros-lista');
+const HISTORICO = 'scripts/libros-historico.json';
 
 const ANTHROPIC_KEY = process.env.ANTHROPIC_KEY;
-
-// Afiliación: programa de la librería (Awin). El deep link se monta con estos dos
-// identificadores y la URL de la ficha; Awin le añade su token de seguimiento al redirigir.
-const AWIN_MID = '21491';
-const AWIN_AFFID = '3033279';
-const AWIN_SUBID = 'letras-libros';
 
 // Guardian por si una peticion se queda colgada. Va con unref() a proposito: asi NO mantiene
 // vivo el bucle de eventos cuando el trabajo ya esta hecho. Sin unref el proceso nunca
@@ -59,7 +55,7 @@ async function llamarIA(texto) {
     return '[]';
   }
 
-  const prompt = 'Analiza este texto de una web de novedades editoriales españolas. Extrae los 20 libros mas recientes. Para cada libro busca la URL de imagen de portada que aparece como [IMG:url]. Devuelve SOLO array JSON sin texto adicional ni marcadores de codigo: [{"titulo":"titulo del libro","autor":"nombre autor","editorial":"nombre editorial","genero":"Narrativa|Poesia|Ensayo|Infantil|Teatro|Otro","fecha":"MM/YYYY","portada":"url completa de la imagen o vacia","descripcion":"descripcion breve max 100 caracteres"}] Si no encuentras ninguno devuelve solo: []\n\n' + textoLimpio;
+  const prompt = 'Analiza este texto de la lista de libros mas vendidos en librerias españolas. Extrae los 20 primeros libros de la lista, en su orden. Para cada libro busca la URL de imagen de portada que aparece como [IMG:url]. Devuelve SOLO array JSON sin texto adicional ni marcadores de codigo: [{"titulo":"titulo del libro","autor":"nombre autor","editorial":"nombre editorial","genero":"Narrativa|Poesia|Ensayo|Infantil|Teatro|Comic|Otro","portada":"url completa de la imagen o vacia"}] Si no encuentras ninguno devuelve solo: []\n\n' + textoLimpio;
 
   const body = Buffer.from(JSON.stringify({
     model: 'claude-haiku-4-5-20251001',
@@ -107,15 +103,6 @@ async function llamarIA(texto) {
 // que traen la URL completa de cada ficha con el ISBN dentro. Son 39 ficheros .gz,
 // unos 43 MB, y se leen en streaming quedándose solo con los ISBN que interesan.
 // ─────────────────────────────────────────────────────────────────────────────
-
-function isbnDesdePortada(url) {
-  const m = String(url || '').match(/(\d{12})\.(?:gif|jpg|jpeg|png)/i);
-  if (!m) return null;
-  const p = m[1];
-  let suma = 0;
-  for (let i = 0; i < 12; i++) suma += (+p[i]) * (i % 2 ? 3 : 1);
-  return p + ((10 - (suma % 10)) % 10);
-}
 
 function httpsGet(url, comoTexto) {
   return new Promise((resolve, reject) => {
@@ -166,64 +153,6 @@ async function resolverFichas(isbnsBuscados) {
   return encontrados;
 }
 
-function enlaceAfiliado(urlFicha) {
-  return 'https://www.awin1.com/cread.php?awinmid=' + AWIN_MID +
-         '&awinaffid=' + AWIN_AFFID +
-         '&clickref=' + encodeURIComponent(AWIN_SUBID) +
-         '&ued=' + encodeURIComponent(urlFicha);
-}
-
-// Segundo botón, Amazon [19/12/2026, pedido por David]: búsqueda por ISBN en libros, con
-// el tag de la cuenta. No se lee Amazon (sus normas lo prohíben): el enlace se construye
-// con el ISBN, que ya sale de la portada de CEGAL. Si no hay ISBN, no hay botón.
-const AMAZON_TAG = 'letrasespanol-21';
-function enlaceAmazon(isbn) {
-  return 'https://www.amazon.es/s?k=' + isbn + '&i=stripbooks&tag=' + AMAZON_TAG;
-}
-
-function escHtml(s) {
-return String(s == null ? '' : s)
-.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
-
-const NO_RESULTS_DIV = '<div class="empty" id="no-results" style="display:none;grid-column:1/-1">No se encontraron libros con esos criterios</div>';
-
-function generarTarjetas(libros, fichas) {
-return libros.map(l => {
-const isbn = isbnDesdePortada(l.portada);
-const urlFicha = isbn && fichas ? fichas.get(isbn) : null;
-// Si se ha resuelto la ficha, el botón lleva al libro concreto. Si no (novedades muy
-// recientes o calendarios que no están en sus sitemaps), a su buscador con el ISBN, que
-// desde el 28/12/2026 sí devuelve el libro exacto; sin ISBN, con título y autor.
-// Todos los botones son de afiliado: ya no se manda a nadie a Google.
-const destino = urlFicha || 'https://www.casadellibro.com/?query=' +
-  encodeURIComponent(isbn || ((l.titulo || '') + ' ' + (l.autor || '')).trim());
-const botón = '<a class="book-search-btn" href="' + escHtml(enlaceAfiliado(destino)) + '" target="_blank" rel="sponsored nofollow noopener">📖 Comprar el libro</a>';
-const searchData = ((l.titulo || '') + ' ' + (l.autor || '') + ' ' + (l.editorial || '')).toLowerCase();
-const generoAttr = (l.genero || '').toLowerCase();
-const coverBlock = l.portada
-? '<img class="book-cover" src="' + escHtml(l.portada) + '" alt="' + escHtml(l.titulo) + '" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'">'
-: '';
-return '<div class="book-card" data-genero="' + escHtml(generoAttr) + '" data-search="' + escHtml(searchData) + '">\n' +
-coverBlock + '\n' +
-'<div class="book-cover-placeholder" style="' + (l.portada ? 'display:none' : '') + '">\n' +
-'<div>\n' +
-'<div style="font-weight:700;margin-bottom:.5rem">' + escHtml(l.titulo) + '</div>\n' +
-'<div style="font-size:.7rem">' + escHtml(l.autor) + '</div>\n' +
-'</div>\n' +
-'</div>\n' +
-'<div class="book-info">\n' +
-'<div class="book-title">' + escHtml(l.titulo) + '</div>\n' +
-'<div class="book-author">' + escHtml(l.autor) + '</div>\n' +
-'<div class="book-editorial">' + escHtml(l.editorial) + ' · ' + escHtml(l.fecha) + '</div>\n' +
-'<div class="book-genre">' + escHtml(l.genero) + '</div>\n' +
-botón + '\n' +
-(isbn ? '<a class="book-search-btn book-amazon-btn" href="' + escHtml(enlaceAmazon(isbn)) + '" target="_blank" rel="sponsored nofollow noopener">🛒 Ver en Amazon</a>\n' : '') +
-'</div>\n' +
-'</div>';
-}).join('\n');
-}
-
 async function main() {
   console.log('Iniciando busqueda de libros...');
   if (!ANTHROPIC_KEY) { console.error('ANTHROPIC_KEY no configurado'); process.exit(1); }
@@ -245,39 +174,57 @@ async function main() {
 
   if (!libros.length) { console.log('Sin libros nuevos'); process.exit(0); }
 
-  // Resolver la ficha de cada libro en la librería afiliada. Si falla, el guard de
-  // resolverFichas() devuelve un mapa vacío y las tarjetas salen con el
-  // buscador de la librería: nunca se queda la página sin botón.
-  const isbns = new Set(libros.map(l => isbnDesdePortada(l.portada)).filter(Boolean));
-  console.log('ISBN calculados: ' + isbns.size + ' de ' + libros.length);
-  let fichas = new Map();
-  try { fichas = await resolverFichas(isbns); }
-  catch (e) { console.log('Resolucion de fichas fallida: ' + e.message); }
+  // Se añaden al histórico; nunca se borra ninguno.
+  const historico = JSON.parse(fs.readFileSync(HISTORICO, 'utf8'));
+  const { lista, nuevos } = fusionar(historico, libros, new Date().toISOString().slice(0, 10));
+  if (lista.length < historico.length || !lista.some(l => l.puesto)) {
+    console.error('La fusion no cuadra (' + historico.length + ' -> ' + lista.length + '): no se toca nada');
+    process.exit(1);
+  }
+  await completarFichas(lista);
+  await revisarPortadas(lista);
 
-  let html_file = fs.readFileSync('libros.html', 'utf8');
-  const librosJS = 'const LIBROS_BASE = ' + JSON.stringify(libros) + ';';
-  const regex = /const LIBROS_BASE = \[[\s\S]*?\];/;
-
-  if (!regex.test(html_file)) { console.error('No se encontro LIBROS_BASE'); process.exit(1); }
-
-  html_file = html_file.replace(regex, librosJS);
-
-const gridStartTag = '<div class="books-grid" id="books-grid">';
-const gridStartIdx = html_file.indexOf(gridStartTag);
-const mainCloseIdx = html_file.indexOf('</main>', gridStartIdx);
-
-if (gridStartIdx === -1 || mainCloseIdx === -1) {
-console.error('No se encontro books-grid o </main>, se actualiza solo LIBROS_BASE');
-} else {
-const cardsHtml = generarTarjetas(libros, fichas);
-const newGridBlock = gridStartTag + '\n' + cardsHtml + '\n' + NO_RESULTS_DIV + '\n</div>\n';
-html_file = html_file.substring(0, gridStartIdx) + newGridBlock + html_file.substring(mainCloseIdx);
-}
-
-fs.writeFileSync('libros.html', html_file, 'utf8');
-  console.log('Actualizado con ' + libros.length + ' libros:');
-  libros.forEach(l => console.log('  - ' + l.titulo + ' (' + l.autor + ')'));
+  const pagina = pintar(fs.readFileSync('libros.html', 'utf8'), lista);
+  fs.writeFileSync(HISTORICO, JSON.stringify(lista, null, 1), 'utf8');
+  fs.writeFileSync('libros.html', pagina, 'utf8');
+  console.log('Libros en la pagina: ' + lista.length + ' (' + nuevos + ' nuevos)');
   process.exit(0);
 }
 
-main().catch(e => { console.error('Error fatal: ' + e.message); process.exit(0); });
+// Busca la ficha en la librería solo de los que aún no la tienen. Si falla, el botón va a
+// su buscador con el ISBN, que también es de afiliado.
+async function completarFichas(lista) {
+  const faltan = lista.filter(l => !l.ficha);
+  try {
+    const fichas = await resolverFichas(new Set(faltan.map(l => l.isbn)));
+    faltan.forEach(l => { if (fichas.has(l.isbn)) l.ficha = fichas.get(l.isbn); });
+  } catch (e) { console.log('Resolucion de fichas fallida: ' + e.message); }
+}
+
+// CEGAL sirve un dibujo genérico cuando aún no tiene la portada. En ese caso se enseña el
+// título; `sinPortada` se vuelve a mirar en cada ejecución por si ya la han subido.
+const PORTADA_GENERICA = '9d8c20e7b08c5f398d82cbd4f1a55d97';
+async function revisarPortadas(lista) {
+  const { createHash } = require('crypto');
+  for (const l of lista.filter(l => l.portada && l.sinPortada !== false)) {
+    try {
+      const r = await fetch(l.portada, { signal: AbortSignal.timeout(8000) });
+      if (!r.ok) continue;
+      l.sinPortada = createHash('md5').update(Buffer.from(await r.arrayBuffer())).digest('hex') === PORTADA_GENERICA;
+    } catch (e) { /* sin red: se queda como estaba y se repite la próxima vez */ }
+  }
+  console.log('Sin portada en CEGAL: ' + lista.filter(l => l.sinPortada).length);
+}
+
+// `node scripts/buscar-libros.js --pintar`: rehace la página desde el histórico, sin modelo ni gasto.
+async function soloPintar() {
+  const lista = JSON.parse(fs.readFileSync(HISTORICO, 'utf8'));
+  await completarFichas(lista);
+  await revisarPortadas(lista);
+  fs.writeFileSync(HISTORICO, JSON.stringify(lista, null, 1), 'utf8');
+  fs.writeFileSync('libros.html', pintar(fs.readFileSync('libros.html', 'utf8'), lista), 'utf8');
+  console.log('Pintados ' + lista.length + ' libros, ' + lista.filter(l => l.ficha).length + ' con ficha');
+  process.exit(0);
+}
+
+(process.argv.includes('--pintar') ? soloPintar() : main()).catch(e => { console.error('Error fatal: ' + e.message); process.exit(0); });
