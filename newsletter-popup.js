@@ -54,6 +54,11 @@
   var page = window.location.pathname.split('/').pop();
   if (page === 'suscribete.html') return;
 
+  /* Tampoco en las páginas que venden: saltaba a los 18 s, encima del formulario de
+     presupuesto. GitHub Pages sirve cada página con y sin .html. */
+  var DE_PAGO = ['informe-de-lectura', 'correccion-de-manuscritos', 'plan-de-envio-manuscrito', 'kit-de-manuscrito'];
+  if (DE_PAGO.indexOf(page.replace(/\.html$/, '')) !== -1) return;
+
   var state = {};
   try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
   if (state.subscribed) return;
