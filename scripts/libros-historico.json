@@ -8,7 +8,6 @@
   "portada": "https://static.cegal.es/imagenes/marcadas/9791388/979138830618.gif",
   "primera": "2026-12-21",
   "ultima": "2026-12-21",
-  "puesto": 16,
   "ficha": "https://www.casadellibro.com/libro-el-secreto-mejor-guardado-del-gran-museo-del-prado/9791388306181/18766050",
   "sinPortada": false
  },
@@ -20,10 +19,10 @@
   "genero": "Ensayo",
   "portada": "https://static.cegal.es/imagenes/marcadas/9788408/978840833125.gif",
   "primera": "2026-12-11",
-  "ultima": "2026-12-21",
-  "puesto": 7,
+  "ultima": "2026-12-29",
   "ficha": "https://www.casadellibro.com/libro-intimo/9788408331254/18853711",
-  "sinPortada": false
+  "sinPortada": false,
+  "puesto": 9
  },
  {
   "isbn": "9788491296027",
@@ -33,10 +32,10 @@
   "genero": "Narrativa",
   "portada": "https://static.cegal.es/imagenes/marcadas/9788491/978849129602.gif",
   "primera": "2026-12-02",
-  "ultima": "2026-12-21",
-  "puesto": 3,
+  "ultima": "2026-12-29",
   "ficha": "https://www.casadellibro.com/libro-espinas-en-el-aire/9788491296027/18732327",
-  "sinPortada": false
+  "sinPortada": false,
+  "puesto": 3
  },
  {
   "isbn": "9788466685382",
@@ -46,10 +45,10 @@
   "genero": "Narrativa",
   "portada": "https://static.cegal.es/imagenes/marcadas/9788466/978846668538.gif",
   "primera": "2026-12-02",
-  "ultima": "2026-12-21",
-  "puesto": 11,
+  "ultima": "2026-12-29",
   "ficha": "https://www.casadellibro.com/libro-el-viaje/9788466685382/18768745",
-  "sinPortada": false
+  "sinPortada": false,
+  "puesto": 17
  },
  {
   "isbn": "9788410944176",
@@ -59,10 +58,10 @@
   "genero": "Ensayo",
   "portada": "https://static.cegal.es/imagenes/marcadas/9788410/978841094417.gif",
   "primera": "2026-12-02",
-  "ultima": "2026-12-21",
-  "puesto": 12,
+  "ultima": "2026-12-29",
   "ficha": "https://www.casadellibro.com/libro-corona-nostra/9788410944176/18856989",
-  "sinPortada": false
+  "sinPortada": false,
+  "puesto": 12
  },
  {
   "isbn": "9788466685368",
@@ -72,10 +71,10 @@
   "genero": "Narrativa",
   "portada": "https://static.cegal.es/imagenes/marcadas/9788466/978846668536.gif",
   "primera": "2026-11-21",
-  "ultima": "2026-12-21",
-  "puesto": 8,
+  "ultima": "2026-12-29",
   "ficha": "https://www.casadellibro.com/libro-la-madre/9788466685368/18485561",
-  "sinPortada": false
+  "sinPortada": false,
+  "puesto": 18
  },
  {
   "isbn": "9788408328834",
@@ -85,10 +84,10 @@
   "genero": "Narrativa",
   "portada": "https://static.cegal.es/imagenes/marcadas/9788408/978840832883.gif",
   "primera": "2026-11-11",
-  "ultima": "2026-12-21",
-  "puesto": 2,
+  "ultima": "2026-12-29",
   "ficha": "https://www.casadellibro.com/libro-la-hora-antes-del-alba-premio-planeta-2026/9788408328834/19012647",
-  "sinPortada": false
+  "sinPortada": false,
+  "puesto": 1
  },
  {
   "isbn": "9788423370504",
@@ -98,10 +97,10 @@
   "genero": "Narrativa",
   "portada": "https://static.cegal.es/imagenes/marcadas/9788423/978842337050.gif",
   "primera": "2026-11-01",
-  "ultima": "2026-12-21",
-  "puesto": 4,
+  "ultima": "2026-12-29",
   "ficha": "https://www.casadellibro.com/libro-todas-las-noches-todas-las-ciudades/9788423370504/18308659",
-  "sinPortada": false
+  "sinPortada": false,
+  "puesto": 6
  },
  {
   "isbn": "9791387846008",
@@ -111,10 +110,10 @@
   "genero": "Narrativa",
   "portada": "https://static.cegal.es/imagenes/marcadas/9791387/979138784600.gif",
   "primera": "2026-11-01",
-  "ultima": "2026-12-21",
-  "puesto": 5,
+  "ultima": "2026-12-29",
   "ficha": "https://www.casadellibro.com/libro-la-hipotesis-mas-peligrosa/9791387846008/18321751",
-  "sinPortada": false
+  "sinPortada": false,
+  "puesto": 5
  },
  {
   "isbn": "9788432251436",
@@ -124,10 +123,10 @@
   "genero": "Narrativa",
   "portada": "https://static.cegal.es/imagenes/marcadas/9788432/978843225143.gif",
   "primera": "2026-10-21",
-  "ultima": "2026-12-21",
-  "puesto": 1,
+  "ultima": "2026-12-29",
   "ficha": "https://www.casadellibro.com/libro-cosamala/9788432251436/18312315",
-  "sinPortada": false
+  "sinPortada": false,
+  "puesto": 2
  },
  {
   "isbn": "9788401033797",
@@ -137,10 +136,10 @@
   "genero": "Narrativa",
   "portada": "https://static.cegal.es/imagenes/marcadas/9788401/978840103379.gif",
   "primera": "2026-09-21",
-  "ultima": "2026-12-21",
-  "puesto": 17,
+  "ultima": "2026-12-29",
   "ficha": "https://www.casadellibro.com/libro-una-familia-moderna/9788401033797/18293354",
-  "sinPortada": false
+  "sinPortada": false,
+  "puesto": 10
  },
  {
   "isbn": "9791387975340",
@@ -151,7 +150,6 @@
   "portada": "https://static.cegal.es/imagenes/marcadas/9791387/979138797534.gif",
   "primera": "2026-09-21",
   "ultima": "2026-12-21",
-  "puesto": 9,
   "ficha": "https://www.casadellibro.com/libro-un-dia-en-la-vida-de-clarita/9791387975340/18209931",
   "sinPortada": false
  },
@@ -163,10 +161,10 @@
   "genero": "Ensayo",
   "portada": "https://static.cegal.es/imagenes/marcadas/9788432/978843225126.gif",
   "primera": "2026-09-21",
-  "ultima": "2026-12-21",
-  "puesto": 14,
+  "ultima": "2026-12-29",
   "ficha": "https://www.casadellibro.com/libro-el-hijo-del-oligarca/9788432251269/18275385",
-  "sinPortada": false
+  "sinPortada": false,
+  "puesto": 15
  },
  {
   "isbn": "9791387869380",
@@ -176,10 +174,10 @@
   "genero": "Otros",
   "portada": "https://static.cegal.es/imagenes/marcadas/9791387/979138786938.gif",
   "primera": "2026-05-11",
-  "ultima": "2026-12-21",
-  "puesto": 6,
+  "ultima": "2026-12-29",
   "ficha": "https://www.casadellibro.com/libro-murdoku-volumen-1/9791387869380/17135403",
-  "sinPortada": false
+  "sinPortada": false,
+  "puesto": 4
  },
  {
   "isbn": "9791388111006",
@@ -189,10 +187,10 @@
   "genero": "Narrativa",
   "portada": "https://static.cegal.es/imagenes/marcadas/9791388/979138811100.gif",
   "primera": "2026-05-11",
-  "ultima": "2026-12-21",
-  "puesto": 15,
+  "ultima": "2026-12-29",
   "ficha": "https://www.casadellibro.com/libro-principio-medio-fin/9791388111006/18055181",
-  "sinPortada": false
+  "sinPortada": false,
+  "puesto": 16
  },
  {
   "isbn": "9788433980830",
@@ -202,10 +200,10 @@
   "genero": "Narrativa",
   "portada": "https://static.cegal.es/imagenes/marcadas/9788433/978843398083.gif",
   "primera": "2026-04-24",
-  "ultima": "2026-12-21",
-  "puesto": 13,
+  "ultima": "2026-12-29",
   "ficha": "https://www.casadellibro.com/libro-las-gratitudes/9788433980830/12163053",
-  "sinPortada": false
+  "sinPortada": false,
+  "puesto": 8
  },
  {
   "isbn": "9788433949097",
@@ -215,10 +213,10 @@
   "genero": "Narrativa",
   "portada": "https://static.cegal.es/imagenes/marcadas/9788433/978843394909.gif",
   "primera": "2026-04-24",
-  "ultima": "2026-12-21",
-  "puesto": 10,
+  "ultima": "2026-12-29",
   "ficha": "https://www.casadellibro.com/libro-koljos/9788433949097/17835555",
-  "sinPortada": false
+  "sinPortada": false,
+  "puesto": 13
  },
  {
   "isbn": "9791388495229",
@@ -239,9 +237,10 @@
   "genero": "Narrativa",
   "portada": "https://static.cegal.es/imagenes/marcadas/9788432/978843224212.gif",
   "primera": "2026-12-02",
-  "ultima": "2026-12-19",
+  "ultima": "2026-12-29",
   "ficha": "https://www.casadellibro.com/libro-la-mala-costumbre/9788432242120/13570679",
-  "sinPortada": false
+  "sinPortada": false,
+  "puesto": 20
  },
  {
   "isbn": "9788408328858",
@@ -382,9 +381,10 @@
   "genero": "Narrativa",
   "portada": "https://static.cegal.es/imagenes/marcadas/9788410/978841017859.gif",
   "primera": "2026-04-24",
-  "ultima": "2026-11-21",
+  "ultima": "2026-12-29",
   "ficha": "https://www.casadellibro.com/libro-comeras-flores/9788410178595/17139851",
-  "sinPortada": false
+  "sinPortada": false,
+  "puesto": 14
  },
  {
   "isbn": "9791387740566",
@@ -499,9 +499,10 @@
   "genero": "Otros",
   "portada": "https://static.cegal.es/imagenes/marcadas/9791388/979138827911.gif",
   "primera": "2026-07-11",
-  "ultima": "2026-11-01",
+  "ultima": "2026-12-29",
   "ficha": "https://www.casadellibro.com/libro-murdoku-volumen-2-viaje-al-pasado/9791388279119/18224989",
-  "sinPortada": false
+  "sinPortada": false,
+  "puesto": 11
  },
  {
   "isbn": "9791388289088",
@@ -915,9 +916,10 @@
   "genero": "Narrativa",
   "portada": "https://static.cegal.es/imagenes/marcadas/9788419/978841994231.gif",
   "primera": "2026-04-24",
-  "ultima": "2026-09-10",
+  "ultima": "2026-12-29",
   "ficha": "https://www.casadellibro.com/libro-la-peninsula-de-las-casas-vacias/9788419942319/15864396",
-  "sinPortada": false
+  "sinPortada": false,
+  "puesto": 19
  },
  {
   "isbn": "9788491294283",
@@ -1593,6 +1595,19 @@
   "primera": "2026-04-24",
   "ultima": "2026-04-24",
   "ficha": "https://www.casadellibro.com/libro-el-profeta/9788466682770/17208983",
+  "sinPortada": false
+ },
+ {
+  "isbn": "9788467084108",
+  "titulo": "LETIZIA. La intrusa que salvó la monarquía",
+  "autor": "Rubén Amón",
+  "editorial": "Espasa",
+  "genero": "Ensayo",
+  "portada": "https://static.cegal.es/imagenes/marcadas/9788467/978846708410.gif",
+  "primera": "2026-12-29",
+  "ultima": "2026-12-29",
+  "puesto": 7,
+  "ficha": "https://www.casadellibro.com/libro-letizia-la-intrusa-que-salvo-la-monarquia/9788467084108/19372168",
   "sinPortada": false
  }
 ]
