@@ -199,7 +199,7 @@
       if (!api.valido(email)) { decir('Escribe un correo válido para suscribirte.'); return; }
       boton.disabled = true; boton.textContent = 'Enviando…';
       api.suscribir(email).then(function () {
-        f.hidden = true;
+        f.hidden = true; f.style.display = 'none';   // el display:flex del HTML gana a hidden
         decir('<strong>Ya casi está.</strong> Te hemos enviado un correo para que confirmes la suscripción; hasta que no pulses ese enlace no te llegará nada.', true);
       }).catch(function () {
         decir('No se ha podido completar la suscripción. Inténtalo de nuevo en un momento o escribe a <a href="mailto:info@letrasespanolas.org">info@letrasespanolas.org</a>.');
