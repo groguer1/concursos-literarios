@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#f5f2eb">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Encuentra tu concurso literario ideal | Letras Españolas</title>
-<meta name="description" content="Buscador avanzado de concursos literarios en España. Filtra por género, dotación y fecha. Activa alertas y te avisamos cuando salga el tuyo.">
+<meta name="description" content="Buscador avanzado de concursos literarios en España. Filtra por género, dotación y fecha límite. La lista se actualiza cada día.">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2322984058410308" crossorigin="anonymous"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
@@ -72,6 +72,8 @@ header{border-bottom:2px solid var(--ink)}
 .alerta-txt{font-size:13px;color:#7a5a00;flex:1;line-height:1.5}
 .alerta-txt strong{font-family:'Playfair Display',serif;font-size:14px}
 .alerta-form{display:flex;gap:6px;flex-shrink:0}
+.alerta-form[hidden]{display:none}
+.alerta-txt a{text-decoration:underline}
 .alerta-input{padding:7px 12px;border:1px solid #d4b96a;font-family:'IBM Plex Sans',sans-serif;font-size:13px;background:var(--white);min-width:210px}
 .alerta-input:focus{outline:none;border-color:var(--gold)}
 .alerta-btn{padding:7px 18px;background:var(--ink);color:var(--paper);border:none;font-family:'IBM Plex Sans',sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .15s;white-space:nowrap}
@@ -141,16 +143,6 @@ header{border-bottom:2px solid var(--ink)}
 .mbtn-s{background:transparent;color:var(--ink);border:1px solid var(--border)}.mbtn-s:hover{background:var(--cream)}
 
 /* MODAL GRACIAS */
-.gracias-ov{display:none;position:fixed;inset:0;background:rgba(26,26,24,.85);z-index:300;align-items:center;justify-content:center;padding:2rem}
-.gracias-ov.open{display:flex}
-.gracias-box{background:var(--white);max-width:460px;width:100%;border:2px solid var(--ink);padding:2.5rem;text-align:center;animation:mIn .25s ease}
-.gracias-icon{font-size:3rem;margin-bottom:1rem;display:block}
-.gracias-box h2{font-family:'Playfair Display',serif;font-size:1.8rem;margin-bottom:.75rem}
-.gracias-box p{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:1.25rem}
-.gracias-filtros{background:var(--cream);border-left:3px solid var(--gold);padding:10px 14px;font-size:12px;color:#7a5a00;text-align:left;margin-bottom:1.5rem;line-height:1.7}
-.gracias-filtros strong{color:#5a3a00;display:block;margin-bottom:2px}
-.gracias-ok{padding:10px 28px;background:var(--ink);color:var(--paper);font-family:'IBM Plex Sans',sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border:none;transition:background .15s}
-.gracias-ok:hover{background:var(--accent)}
 
 footer{border-top:2px solid var(--ink);padding:1.5rem 2rem;text-align:center;font-size:12px;color:var(--muted);letter-spacing:.05em}
 footer a{color:var(--muted)}footer a:hover{color:var(--accent)}
@@ -223,8 +215,8 @@ footer a{color:var(--muted)}footer a:hover{color:var(--accent)}
 <!-- HERO -->
 <section class="hero">
   <div class="hero-tag">Buscador avanzado · Actualizado diariamente</div>
-  <h1>¿Te avisamos cuando salga <em>tu</em> concurso?</h1>
-  <p class="hero-sub">Filtra por género, dotación y plazo. Activa una alerta y serás el primero en saberlo.</p>
+  <h1>Encuentra <em>tu</em> concurso literario</h1>
+  <p class="hero-sub">Filtra por género, dotación y plazo.</p>
   <div class="hero-stats">
     <div class="hstat"><span class="hstat-num" id="stat-total">—</span><span class="hstat-label">Activos</span></div>
     <div class="hstat"><span class="hstat-num" id="stat-nuevos">—</span><span class="hstat-label">Nuevos</span></div>
@@ -279,11 +271,12 @@ footer a{color:var(--muted)}footer a:hover{color:var(--accent)}
 <!-- ALERTA BAR -->
 <div class="alerta-bar">
   <div class="alerta-inner">
-    <div class="alerta-txt">🔔 <strong>¿Te avisamos?</strong> Dinos tu email y te mandamos un aviso cuando salga un concurso con tus filtros.</div>
-    <div class="alerta-form">
-      <input type="email" class="alerta-input" id="alert-email" placeholder="tu@email.com">
-      <button class="alerta-btn" id="alert-btn" onclick="suscribir()">Avisadme</button>
-    </div>
+    <div class="alerta-txt"><strong>Avisos de convocatorias</strong> Una vez al mes te enviamos las convocatorias que se abren y las que están a punto de cerrar. Es gratis. <a href="/privacidad.html">Privacidad</a></div>
+    <form class="alerta-form form-avisos" data-cta="avisos" novalidate onsubmit="if(!window.LE_AVISOS){location.href='/suscribete.html'}return false">
+      <input type="email" name="EMAIL" class="alerta-input" placeholder="Tu correo electrónico" autocomplete="email" aria-label="Tu correo electrónico" required>
+      <button type="submit" class="alerta-btn">Avisadme gratis</button>
+    </form>
+    <p class="avisos-msg" role="status" hidden style="margin:0;font-size:13px;flex-basis:100%"></p>
   </div>
 </div>
 
@@ -318,24 +311,15 @@ footer a{color:var(--muted)}footer a:hover{color:var(--accent)}
   </div>
 </div>
 
-<!-- Modal gracias -->
-<div class="gracias-ov" id="gracias-ov">
-  <div class="gracias-box">
-    <span class="gracias-icon">✉️</span>
-    <h2>¡Alerta activada!</h2>
-    <p>Te avisaremos en cuanto salga un concurso con tus preferencias. Revisa tu bandeja de entrada.</p>
-    <div class="gracias-filtros" id="gracias-filtros"></div>
-    <button class="gracias-ok" onclick="cGracias()">Perfecto, ¡gracias!</button>
-  </div>
-</div>
-
 <footer>
   <p>© <span id="year">2026</span> Letras Españolas · Para escritores de España</p>
   <p style="margin-top:6px"><a href="https://letrasespanolas.org/">Inicio</a> · <a href="https://letrasespanolas.org/articulos/">Artículos</a> · <a href="https://letrasespanolas.org/sobre.html">Sobre Letras Españolas</a> · <a href="https://letrasespanolas.org/contacto.html">Contacto</a> · <a href="https://letrasespanolas.org/aviso-legal.html">Aviso legal</a> · <a href="https://letrasespanolas.org/privacidad.html">Privacidad</a> · <a href="https://letrasespanolas.org/cookies.html">Cookies</a></p>
 </footer>
 
 <script>
-const WORKER_URL = 'https://alertas-letras.dmateos-pascual.workers.dev';
+// El texto de los concursos viene de otras webs: se muestra como texto, nunca como código.
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function enlace(u){return /^https?:\/\//i.test(u||'')?esc(u):'';}
 const DATOS_URL = 'concursos.json';
 
 const CONCURSOS_BASE = []; // Los datos vienen exclusivamente del Google Sheet
@@ -522,7 +506,7 @@ function resetAll(){
 function renderCards(res){
   const cont=document.getElementById('cards');
   if(!res.length){
-    cont.innerHTML='<div class="empty"><div class="empty-icon">🔍</div><p>No hay concursos con esos filtros.</p><p style="margin-top:6px;font-size:12px">Prueba a ampliarlos o activa una alerta para cuando salga uno.</p></div>';
+    cont.innerHTML='<div class="empty"><div class="empty-icon">🔍</div><p>No hay concursos con esos filtros.</p><p style="margin-top:6px;font-size:12px">Prueba a ampliarlos.</p></div>';
     return;
   }
   cont.innerHTML=res.map((c,i)=>{
@@ -535,19 +519,19 @@ function renderCards(res){
     return `<div class="card${urg?' urgent':''}" onclick='openM(${JSON.stringify(c)})'>
       <div>
         <div class="card-top">
-          <span class="card-cat cat-${cat}">${(c.categoria||'Otro').toUpperCase()}</span>
+          <span class="card-cat cat-${cat}">${esc((c.categoria||'Otro').toUpperCase())}</span>
           ${c.nuevo?'<span class="badge-new">Nuevo</span>':''}
         </div>
-        <div class="card-title">${c.titulo}</div>
-        <div class="card-org">${c.organizacion||''}</div>
+        <div class="card-title">${esc(c.titulo)}</div>
+        <div class="card-org">${esc(c.organizacion)}</div>
         <div class="card-footer">
-          <span class="card-premio">${c.premio||'Sin dotación'}</span>
-          <span class="card-fecha">📅 ${c.fecha_limite||'Sin fecha'}</span>
+          <span class="card-premio">${esc(c.premio||'Sin dotación')}</span>
+          <span class="card-fecha">📅 ${esc(c.fecha_limite||'Sin fecha')}</span>
         </div>
       </div>
       <div class="card-right">
         <span class="dbadge ${dbc}">${dbt}</span>
-        <a class="card-link${!c.url?' dis':''}" href="${c.url||'#'}" target="_blank" onclick="event.stopPropagation()">Ver bases</a>
+        <a class="card-link${!enlace(c.url)?' dis':''}" href="${enlace(c.url)||'#'}" rel="noopener" target="_blank" onclick="event.stopPropagation()">Ver bases</a>
       </div>
     </div>`;
   }).join('');
@@ -562,8 +546,8 @@ function openM(c){
   document.getElementById('m-fecha').textContent=c.fecha_limite||'Sin fecha';
   document.getElementById('m-desc').textContent=c.descripcion||'Sin descripción disponible.';
   const q=encodeURIComponent(c.titulo+' bases convocatoria');
-  document.getElementById('m-actions').innerHTML=c.url
-    ?`<a href="${c.url}" target="_blank" class="mbtn mbtn-p">Ver convocatoria oficial</a><button class="mbtn mbtn-s" onclick="cModal()">Cerrar</button>`
+  document.getElementById('m-actions').innerHTML=enlace(c.url)
+    ?`<a href="${enlace(c.url)}" target="_blank" rel="noopener" class="mbtn mbtn-p">Ver convocatoria oficial</a><button class="mbtn mbtn-s" onclick="cModal()">Cerrar</button>`
     :`<a href="https://www.google.com/search?q=${q}" target="_blank" class="mbtn mbtn-p">Buscar en Google</a><button class="mbtn mbtn-s" onclick="cModal()">Cerrar</button>`;
   document.getElementById('modal-ov').classList.add('open');
   document.body.style.overflow='hidden';
@@ -574,72 +558,6 @@ function cModal(e){
   document.body.style.overflow='';
 }
 
-// MODAL GRACIAS
-function mostrarGracias(email){
-  const p=[];
-  if(state.generos.length)p.push(state.generos.join(', '));else p.push('Todos los géneros');
-  if(state.dotMin>0)p.push(`Premio mínimo: ${state.dotMin.toLocaleString('es')} €`);
-  if(state.plazo!=='todos')p.push(`Plazo: ≤ ${state.plazo} días`);
-  if(state.urg)p.push('Solo urgentes');
-  if(state.nuevo)p.push('Solo nuevos');
-  document.getElementById('gracias-filtros').innerHTML=`<strong>Tus filtros activos:</strong>${p.join(' · ')}<br><strong>Tu email:</strong> ${email}`;
-  document.getElementById('gracias-ov').classList.add('open');
-  document.body.style.overflow='hidden';
-}
-function cGracias(){
-  document.getElementById('gracias-ov').classList.remove('open');
-  document.body.style.overflow='';
-}
-
-async function suscribir() {
-  const emailEl = document.getElementById('alert-email');
-  const email = emailEl.value.trim();
-
-  if (!email || !email.includes('@')) {
-    emailEl.style.borderColor = 'var(--accent)';
-    emailEl.focus();
-    return;
-  }
-
-  emailEl.style.borderColor = '';
-  const btn = document.getElementById('alert-btn');
-  btn.textContent = 'Guardando...';
-  btn.disabled = true;
-
-  try {
-    if (WORKER_URL.includes('TU-WORKER')) {
-      await new Promise(r => setTimeout(r, 700));
-    } else {
-      // Enviamos los datos construyendo el objeto filtros desde 'state'
-      const res = await fetch(WORKER_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          email: email,
-          filtros: {
-            generos: state.generos || [],
-            dotMin: state.dotMin || 0,
-            plazo: state.plazo || 'todos',
-            urgentes: !!state.urgentes,
-            nuevos: !!state.nuevos
-          }
-        })
-      });
-
-      if (!res.ok) throw new Error('Error en el servidor');
-    }
-
-    emailEl.value = '';
-    mostrarGracias(email);
-
-  } catch (e) {
-    alert('Ha habido un error. Inténtalo de nuevo.');
-    console.error('Error al suscribir:', e);
-  } finally {
-    btn.textContent = 'Avisadme';
-    btn.disabled = false;
-  }
-}
 </script>
 <script src="/nav.js" defer></script>
 </body>
