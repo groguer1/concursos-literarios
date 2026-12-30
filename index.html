@@ -464,10 +464,15 @@ let concursos=[], filtroActivo='todos';
 // SISTEMA DE RESOLUCIÓN DE URL — 3 NIVELES
 // ══════════════════════════════════════════════
 
+// Los concursos vienen de otras webs: su texto se muestra como texto, nunca como código.
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function esWeb(u){return u.protocol==='https:'||u.protocol==='http:';}
+
 function esUrlEspecifica(url){
   if(!url) return false;
   try{
     const u = new URL(url);
+    if(!esWeb(u)) return false;
     const path = u.pathname.replace(/\/+$/,'');
     if(path.length < 5) return false;
     if(DOMINIOS_GENERICOS.some(d => u.hostname.includes(d))) return false;
@@ -485,6 +490,7 @@ function esUrlDirectorio(url){
   if(!url) return false;
   try{
     const u = new URL(url);
+    if(!esWeb(u)) return false;
     if(!DOMINIOS_DIRECTORIO.some(d => u.hostname.includes(d))) return false;
     return u.pathname.replace(/\/+$/,'').length >= 5; // la portada del directorio no vale
   }catch{ return false; }
@@ -776,10 +782,10 @@ function renderCards(){
     const catClass='cat-'+(['poesia','relato','novela','infantil','teatro'].find(x=>catK.includes(x))||'otro');
     const daysLabel=dias===0?'Cierra hoy':dias===1?'Cierra mañana':`Cierra en ${dias}d`;
     return`<div class="card" onclick="openModal(${concursos.indexOf(c)})">
-      <div class="card-meta"><span class="card-cat ${catClass}">${c.categoria||'Otro'}</span>${c.nuevo?'<span class="badge-new">Nuevo</span>':''}<span class="card-days ${dias<=7?'urgent':''}">${daysLabel}</span></div>
-      <h3 class="card-title">${c.titulo}</h3>
-      <div class="card-org">${c.organizacion||''}</div>
-      <div class="card-footer"><span class="card-premio">${c.premio||'Sin especificar'}</span><span class="card-fecha">${c.fecha_limite?'Hasta '+c.fecha_limite:''}</span></div>
+      <div class="card-meta"><span class="card-cat ${catClass}">${esc(c.categoria||'Otro')}</span>${c.nuevo?'<span class="badge-new">Nuevo</span>':''}<span class="card-days ${dias<=7?'urgent':''}">${daysLabel}</span></div>
+      <h3 class="card-title">${esc(c.titulo)}</h3>
+      <div class="card-org">${esc(c.organizacion)}</div>
+      <div class="card-footer"><span class="card-premio">${esc(c.premio||'Sin especificar')}</span><span class="card-fecha">${c.fecha_limite?'Hasta '+esc(c.fecha_limite):''}</span></div>
     </div>`;
   }).join('');
 }
@@ -794,7 +800,7 @@ function renderStats(){
 
 function renderSidebar(){
   const u=concursos.filter(c=>diasHasta(c.fecha_limite)<=14&&diasHasta(c.fecha_limite)>0).sort((a,b)=>diasHasta(a.fecha_limite)-diasHasta(b.fecha_limite)).slice(0,5);
-  document.getElementById('sidebar-urgentes').innerHTML=u.length?u.map(c=>`<div class="deadline-item"><span class="deadline-title">${c.titulo}</span><span class="deadline-days">${diasHasta(c.fecha_limite)}d</span></div>`).join(''):'<div style="font-size:12px;color:var(--muted)">Ninguno cierra pronto</div>';
+  document.getElementById('sidebar-urgentes').innerHTML=u.length?u.map(c=>`<div class="deadline-item"><span class="deadline-title">${esc(c.titulo)}</span><span class="deadline-days">${diasHasta(c.fecha_limite)}d</span></div>`).join(''):'<div style="font-size:12px;color:var(--muted)">Ninguno cierra pronto</div>';
 }
 
 function setFiltro(f){
@@ -852,7 +858,7 @@ async function openModal(idx){
   document.getElementById('m-desc').textContent=c.descripcion||'Sin descripción.';
   const actions=document.getElementById('m-actions');
   const statusEl=document.getElementById('url-status');
-  const googleUrl=`<a href="${urlBusquedaGoogle(c.titulo,c.organizacion||'')}" target="_blank" class="modal-btn modal-btn-secondary">Buscar en Google</a>`;
+  const googleUrl=`<a href="${esc(urlBusquedaGoogle(c.titulo,c.organizacion||''))}" target="_blank" class="modal-btn modal-btn-secondary">Buscar en Google</a>`;
   actions.innerHTML=googleUrl;
   statusEl.textContent='';statusEl.classList.remove('visible');
   document.getElementById('modal').classList.add('open');
@@ -860,11 +866,11 @@ async function openModal(idx){
   try{
     const resultado=await resolverUrl(c);
     if(resultado.nivel===1){
-      actions.innerHTML=`<a href="${resultado.url}" target="_blank" rel="noopener" class="modal-btn modal-btn-primary">Ver convocatoria oficial →</a>${googleUrl}`;
+      actions.innerHTML=`<a href="${esc(resultado.url)}" target="_blank" rel="noopener" class="modal-btn modal-btn-primary">Ver convocatoria oficial →</a>${googleUrl}`;
       statusEl.textContent='Enlace directo a la convocatoria oficial';
       statusEl.classList.add('visible');
     }else if(resultado.nivel===3){
-      actions.innerHTML=`<a href="${resultado.url}" target="_blank" rel="noopener" class="modal-btn modal-btn-primary">${resultado.label} →</a>${googleUrl}`;
+      actions.innerHTML=`<a href="${esc(resultado.url)}" target="_blank" rel="noopener" class="modal-btn modal-btn-primary">${esc(resultado.label)} →</a>${googleUrl}`;
       statusEl.textContent='Ficha en un directorio de concursos, no la convocatoria oficial';
       statusEl.classList.add('visible');
     }
