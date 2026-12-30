@@ -1,0 +1,10 @@
+# Lo que está en el repositorio pero no forma parte de la web.
+exclude:
+  - scripts
+  - workers
+  - README.md
+  - _PUBLICIDAD.md
+  - bdns-vistos.json
+  - concursos-lejanos.json
+  - vendor
+  - node_modules

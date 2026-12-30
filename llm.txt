@@ -1,5 +1,4 @@
 # llm.txt — Letras Españolas
-# Optimizado para citabilidad por IAs con búsqueda web (Perplexity, ChatGPT, Gemini)
 # Última actualización: junio de 2026
 
 ## ¿Qué es Letras Españolas?

@@ -2,7 +2,7 @@
  *
  * Lo que hace posible: instalar el sitio en la pantalla de inicio y que siga
  * funcionando sin cobertura. Lo que NO hace todavia: notificaciones push, porque eso
- * necesita un servicio que las envie (ver CLAUDE.md).
+ * necesita un servicio que las envie.
  *
  * LA DECISION IMPORTANTE ES LA ESTRATEGIA DE CACHE, y aqui no puede ser la habitual.
  * En un sitio normal se sirve primero de cache y se actualiza por detras. Aqui NO:
