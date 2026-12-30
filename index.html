@@ -72,14 +72,10 @@ header{border-bottom:2px solid var(--ink);position:relative}
 .search-wrap{margin-bottom:1.25rem}
 .search-wrap input{width:100%;border:1px solid var(--border);padding:9px 14px;font-family:'IBM Plex Sans',sans-serif;font-size:14px;background:white;color:var(--ink);outline:none}
 .search-wrap input:focus{border-color:var(--ink)}
-.ai-status{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:1.25rem;padding:7px 10px;border:1px solid var(--border);background:white}
-.ai-dot{width:6px;height:6px;border-radius:50%;background:#2a9d5c;flex-shrink:0}
-.ai-dot.searching{animation:pulse 1.2s infinite}
+.estado-lista{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:1.25rem;padding:7px 10px;border:1px solid var(--border);background:white}
+.estado-punto{width:6px;height:6px;border-radius:50%;background:#2a9d5c;flex-shrink:0}
+.estado-punto.searching{animation:pulse 1.2s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.2}}
-.update-banner{display:none;align-items:center;justify-content:space-between;background:#EAF3DE;border:1px solid #97C459;padding:8px 14px;margin-bottom:1rem;font-size:13px;color:#27500A;cursor:pointer;transition:all .2s}
-.update-banner:hover{background:#C0DD97}
-.update-banner.visible{display:flex}
-.update-banner-btn{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;white-space:nowrap;margin-left:1rem}
 .cards{display:flex;flex-direction:column}
 .card{border:1px solid var(--border);border-top:none;padding:1rem 1.25rem;background:white;cursor:pointer;transition:background .15s}
 .card:first-child{border-top:1px solid var(--border)}
@@ -267,11 +263,7 @@ footer a{color:var(--muted)}footer a:hover{color:var(--accent)}
           <div class="stat"><span class="stat-num" id="nuevos-count">—</span><span class="stat-label">nuevos</span></div>
           <div class="stat"><span class="stat-num" id="premios-total">—</span><span class="stat-label">en premios</span></div>
         </div>
-        <div class="ai-status"><div class="ai-dot" id="ai-dot"></div><span id="ai-status-text">Cargando concursos...</span></div>
-        <div class="update-banner" id="update-banner" onclick="aplicarNuevos()">
-          <span id="update-text">Nuevos concursos encontrados</span>
-          <span class="update-banner-btn">Ver ahora →</span>
-        </div>
+        <div class="estado-lista"><div class="estado-punto" id="estado-punto"></div><span id="estado-texto">Cargando concursos...</span></div>
         <div class="search-wrap"><input type="text" id="search" placeholder="Buscar por título, organizador..." oninput="renderCards()"></div>
         <div class="filters">
           <button class="filter-btn active" onclick="setFiltro('todos')" id="btn-todos">Todos</button>
@@ -455,8 +447,6 @@ footer a{color:var(--muted)}footer a:hover{color:var(--accent)}
 </footer>
 
 <script>
-const PROXY_URL = 'https://anthropic-proxy.dmateos-pascual.workers.dev';
-const FUENTES = ['https://www.escritores.org/becas-y-concursos/','https://culturamas.es/category/concursos/'];
 const CACHE_KEY='letras_v7', CACHE_HOURS=24;
 const SHEETS_ARTICULOS = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTRo9M2BOXkf1YVD7Jv0_AGTLjdLIFaEd_8PBs10xuCIYBoJ0NZ8q3WbK4IZWCMQLBbcgxIIaU6QhPp/pub?gid=0&single=true&output=csv';
 const SHEETS_CONCURSOS = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTRo9M2BOXkf1YVD7Jv0_AGTLjdLIFaEd_8PBs10xuCIYBoJ0NZ8q3WbK4IZWCMQLBbcgxIIaU6QhPp/pub?gid=450389386&single=true&output=csv';
@@ -468,7 +458,7 @@ const DOMINIOS_DIRECTORIO = ['escritores.org','culturamas.es','guiadeconcursos.c
 const DOMINIOS_BUSCADOR = ['google.com','bing.com','yahoo.com','duckduckgo.com'];
 const DOMINIOS_GENERICOS = DOMINIOS_DIRECTORIO.concat(DOMINIOS_BUSCADOR);
 
-let concursos=[], filtroActivo='todos', nuevosConcursos=[];
+let concursos=[], filtroActivo='todos';
 
 // ══════════════════════════════════════════════
 // SISTEMA DE RESOLUCIÓN DE URL — 3 NIVELES
@@ -483,29 +473,6 @@ function esUrlEspecifica(url){
     if(DOMINIOS_GENERICOS.some(d => u.hostname.includes(d))) return false;
     return true;
   }catch{ return false; }
-}
-
-async function buscarUrlDuckDuckGo(titulo, organizacion){
-  try{
-    const query = encodeURIComponent(`"${titulo}" bases convocatoria ${organizacion}`);
-    const ddgUrl = 'https://html.duckduckgo.com/html/?q='+query;
-    const html = await fetchUrl(ddgUrl);
-    if(!html) return null;
-    const matches = html.matchAll(/href="(https?:\/\/[^"]+)"/g);
-    for(const m of matches){
-      const link = m[1];
-      if(link.includes('duckduckgo.com')) continue;
-      if(link.includes('google.com')) continue;
-      if(link.includes('escritores.org')) continue;
-      if(link.includes('culturamas.es')) continue;
-      if(link.includes('guiadeconcursos.com')) continue;
-      if(link.includes('facebook.com')) continue;
-      if(link.includes('twitter.com')) continue;
-      if(link.includes('utm_')) continue;
-      return decodeURIComponent(link);
-    }
-  }catch(e){ console.warn('DDG error:', e); }
-  return null;
 }
 
 function urlBusquedaGoogle(titulo, organizacion){
@@ -527,13 +494,6 @@ async function resolverUrl(concurso){
   if(esUrlEspecifica(concurso.url)){
     return { url: concurso.url, nivel: 1, label: 'Ver convocatoria oficial' };
   }
-  const urlDDG = await buscarUrlDuckDuckGo(concurso.titulo, concurso.organizacion||'');
-  if(urlDDG){
-    return { url: urlDDG, nivel: 2, label: 'Ver convocatoria oficial' };
-  }
-  /* Antes de mandar al escritor a Google, si tenemos la ficha del directorio se la
-     damos: es menos que las bases oficiales, pero es mucho mas que una busqueda. Va
-     DESPUES de la busqueda para que, si aparecen las bases de verdad, ganen ellas. */
   if(esUrlDirectorio(concurso.url)){
     let host = '';
     try{ host = new URL(concurso.url).hostname.replace(/^www\./,''); }catch{}
@@ -573,23 +533,6 @@ function renderDirectorios(){
   // auditadas. Aqui no se duplican: duplicarlos fue lo que dejo en la home
   // datos retirados hace semanas.
   renderArt();
-}
-async function fetchUrl(url){
-  try{
-    const r = await fetch(PROXY_URL, {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({ type: 'fetch', url }),
-      signal: AbortSignal.timeout(10000)
-    });
-    if(!r.ok) return null;
-    const j = await r.json();
-    if(j.error) return null;
-    return j.contents || null;
-  }catch(e){
-    console.warn('fetchUrl error:', e);
-    return null;
-  }
 }
 function parseCSV(text){
   const lines = text.trim().split('\n');
@@ -703,12 +646,22 @@ function getCacheAge(){try{const r=localStorage.getItem(CACHE_KEY);if(!r)return 
 
 async function cargarDesdeJSON(){
   try{
-    const r = await fetch('https://raw.githubusercontent.com/groguer1/concursos-literarios/main/concursos.json');
+    const r = await fetch('/concursos.json');
     if(!r.ok) return null;
     const data = await r.json();
     if(Array.isArray(data) && data.length > 0) return data;
     return null;
   }catch(e){ console.warn('JSON error:', e); return null; }
+}
+
+async function refrescarLista(){
+  const desdeJSON = await cargarDesdeJSON();
+  if(desdeJSON){
+    concursos=desdeJSON;
+    setCache(desdeJSON);
+    renderAll();
+  }
+  setStatus(false,`${enPlazo().length} concursos · Actualizado hoy`);
 }
 
 async function init(){
@@ -730,19 +683,11 @@ async function init(){
     renderAll();
     const age=getCacheAge();
     setStatus(false,`${enPlazo().length} concursos · Actualizado hace ${age}h`);
-    if(age>12) buscarEnFondo();
+    if(age>12) refrescarLista();
   }else{
     concursos=[...CONCURSOS_BASE];renderAll();
     setStatus(true,'Cargando concursos...');
-    const desdeJSON = await cargarDesdeJSON();
-    if(desdeJSON){
-      concursos=desdeJSON;
-      setCache(desdeJSON);
-      renderAll();
-      setStatus(false,`${enPlazo().length} concursos · Actualizado hoy`);
-    } else {
-      buscarEnFondo();
-    }
+    await refrescarLista();
     setTimeout(()=>{ if(concursosSheets.length>0){ mezclarConcursosSheets(); } },3000);
   }
   // Leer parámetro ?categoria= de la URL para SEO
@@ -788,68 +733,13 @@ function mezclarConcursosSheets(){
   if(nuevos.length>0){
     concursos = [...nuevos, ...concursos];
     renderAll();
-    setStatus(false,`${enPlazo().length} concursos · Incluidos ${nuevos.length} de tu hoja de cálculo`);
+    setStatus(false,`${enPlazo().length} concursos en plazo`);
   }
 }
 
 function setStatus(searching,text){
-  document.getElementById('ai-status-text').textContent=text;
-  document.getElementById('ai-dot').classList.remove('searching');
-}
-
-async function buscarEnFondo(){
-  setStatus(true,'Buscando nuevas convocatorias...');
-  let html='';
-  for(const url of FUENTES){
-    try{
-      const contents = await fetchUrl(url);
-      if(contents) html+='\nFUENTE: '+url+'\n'+contents.substring(0,8000);
-    }catch(e){ console.warn(e); }
-  }
-  if(!html){ setStatus(false,`${enPlazo().length} concursos · Sin conexión`); return; }
-  try{
-    const res=await fetch(PROXY_URL,{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({
-        model:'claude-haiku-4-5-20251001',max_tokens:4000,
-        messages:[{role:'user',content:`Analiza este HTML de webs de concursos literarios españoles y extrae TODOS los concursos que encuentres con fecha límite en 2026.
-Para cada concurso intenta encontrar la URL exacta de la convocatoria.
-Devuelve SOLO array JSON sin texto adicional:
-[{"titulo":"nombre exacto","organizacion":"entidad convocante","categoria":"Poesía|Relato corto|Novela|Infantil|Teatro|Otro","premio":"dotación en euros","fecha_limite":"DD/MM/YYYY","descripcion":"descripción breve","url":"URL exacta o cadena vacía","nuevo":true}]
-Solo concursos con fecha límite futura. Si no encuentras ninguno devuelve [].
-
-${html}`}]
-      })
-    });
-    const data=await res.json();
-    if(data.error)throw new Error(data.error.message);
-    const m=data.content[0].text.match(/\[[\s\S]*\]/);
-    if(!m)throw new Error('Sin JSON');
-    const nuevos=JSON.parse(m[0]);
-    if(!nuevos.length){ setStatus(false,`${enPlazo().length} concursos · Actualizado`); return; }
-    setCache(nuevos);
-    const hayNuevos=nuevos.length!==concursos.length||nuevos.some(n=>!concursos.find(c=>c.titulo===n.titulo));
-    if(hayNuevos){
-      nuevosConcursos=nuevos;
-      const diff=nuevos.filter(n=>!concursos.find(c=>c.titulo===n.titulo)).length;
-      document.getElementById('update-text').textContent=diff>0?`${diff} concurso${diff>1?'s':''} nuevo${diff>1?'s':''} encontrado${diff>1?'s':''}`:`Lista actualizada con ${nuevos.length} concursos`;
-      document.getElementById('update-banner').classList.add('visible');
-    }else{
-      setStatus(false,`${nuevos.length} concursos · Actualizado ahora`);
-    }
-  }catch(e){
-    console.error(e);
-    setStatus(false,`${enPlazo().length} concursos · Actualizado hoy`);
-  }
-}
-
-function aplicarNuevos(){
-  if(!nuevosConcursos.length)return;
-  concursos=nuevosConcursos;nuevosConcursos=[];
-  document.getElementById('update-banner').classList.remove('visible');
-  setStatus(false,`${enPlazo().length} concursos · Actualizado ahora`);
-  renderAll();
+  document.getElementById('estado-texto').textContent=text;
+  document.getElementById('estado-punto').classList.remove('searching');
 }
 
 // ══════════════════════════════════════════════
@@ -973,10 +863,6 @@ async function openModal(idx){
       actions.innerHTML=`<a href="${resultado.url}" target="_blank" rel="noopener" class="modal-btn modal-btn-primary">Ver convocatoria oficial →</a>${googleUrl}`;
       statusEl.textContent='Enlace directo a la convocatoria oficial';
       statusEl.classList.add('visible');
-    }else if(resultado.nivel===2){
-      actions.innerHTML=`<a href="${resultado.url}" target="_blank" rel="noopener" class="modal-btn modal-btn-primary">Ver convocatoria →</a>${googleUrl}`;
-      statusEl.textContent='Enlace encontrado automáticamente';
-      statusEl.classList.add('visible');
     }else if(resultado.nivel===3){
       actions.innerHTML=`<a href="${resultado.url}" target="_blank" rel="noopener" class="modal-btn modal-btn-primary">${resultado.label} →</a>${googleUrl}`;
       statusEl.textContent='Ficha en un directorio de concursos, no la convocatoria oficial';
@@ -986,7 +872,7 @@ async function openModal(idx){
 }
 
 function closeModal(e){
-  if(e&&e.target!==document.getElementById('modal')&&!e.target.classList.contains('modal-close'))return;
+  if(e&&e.target&&e.target!==document.getElementById('modal')&&!e.target.classList.contains('modal-close'))return;
   document.getElementById('modal').classList.remove('open');
   document.body.style.overflow='';
 }
