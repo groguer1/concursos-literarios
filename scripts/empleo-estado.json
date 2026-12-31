@@ -1,21 +1,21 @@
 {
  "penguin": {
-  "fecha": "2026-12-30",
+  "fecha": "2026-12-31",
   "ofertas": [
+   {
+    "titulo": "Diseñador/a área infantil y juvenil",
+    "url": "https://jobsearch.createyourowncareer.com/PRH_GRUPO/job/Barcelona-Temporal-Dise%C3%B1adora-%C3%A1rea-infantil-y-juvenil/1453978633/",
+    "empresa": "Penguin Random House",
+    "ciudad": "Barcelona",
+    "contrato": "Temporal",
+    "grupo": "produccion"
+   },
    {
     "titulo": "Gestor/a de Producción",
     "url": "https://jobsearch.createyourowncareer.com/PRH_GRUPO/job/Barcelona-Gestora-de-Producci%C3%B3n/1461251433/",
     "empresa": "Penguin Random House",
     "ciudad": "Barcelona",
     "contrato": "",
-    "grupo": "produccion"
-   },
-   {
-    "titulo": "Gestor/a de Preparación Técnica y Materia Prima",
-    "url": "https://jobsearch.createyourowncareer.com/PRH_GRUPO/job/Barcelona-Gestora-de-Preparaci%C3%B3n-T%C3%A9cnica-y-Materia-Prima-Temporal/1459654533/",
-    "empresa": "Penguin Random House",
-    "ciudad": "Barcelona",
-    "contrato": "Temporal",
     "grupo": "produccion"
    },
    {
@@ -27,16 +27,24 @@
     "grupo": "marketing"
    },
    {
-    "titulo": "Prácticas de Marketing",
-    "url": "https://jobsearch.createyourowncareer.com/PRH_GRUPO/job/Madrid-Pr%C3%A1cticas-Marketing/1468561533/",
+    "titulo": "Gestor/a de Preparación Técnica y Materia Prima",
+    "url": "https://jobsearch.createyourowncareer.com/PRH_GRUPO/job/Barcelona-Gestora-de-Preparaci%C3%B3n-T%C3%A9cnica-y-Materia-Prima-Temporal/1459654533/",
+    "empresa": "Penguin Random House",
+    "ciudad": "Barcelona",
+    "contrato": "Temporal",
+    "grupo": "produccion"
+   },
+   {
+    "titulo": "Prácticas de Comunicación Comercial",
+    "url": "https://jobsearch.createyourowncareer.com/PRH_GRUPO/job/Madrid-Pr%C3%A1cticas-Comunicaci%C3%B3n-Comercial/1468691133/",
     "empresa": "Penguin Random House",
     "ciudad": "Madrid",
     "contrato": "",
     "grupo": "practicas"
    },
    {
-    "titulo": "Prácticas de Comunicación Comercial",
-    "url": "https://jobsearch.createyourowncareer.com/PRH_GRUPO/job/Madrid-Pr%C3%A1cticas-Comunicaci%C3%B3n-Comercial/1468691133/",
+    "titulo": "Prácticas de Marketing",
+    "url": "https://jobsearch.createyourowncareer.com/PRH_GRUPO/job/Madrid-Pr%C3%A1cticas-Marketing/1468561533/",
     "empresa": "Penguin Random House",
     "ciudad": "Madrid",
     "contrato": "",
@@ -73,25 +81,17 @@
     "ciudad": "Madrid",
     "contrato": "",
     "grupo": "marketing"
-   },
-   {
-    "titulo": "Diseñador/a área infantil y juvenil",
-    "url": "https://jobsearch.createyourowncareer.com/PRH_GRUPO/job/Barcelona-Temporal-Dise%C3%B1adora-%C3%A1rea-infantil-y-juvenil/1453978633/",
-    "empresa": "Penguin Random House",
-    "ciudad": "Barcelona",
-    "contrato": "Temporal",
-    "grupo": "produccion"
    }
   ]
  },
  "planeta": {
-  "129850881": "2026-12-30",
-  "129910168": "2026-12-30",
-  "130200875": "2026-12-30",
-  "130716714": "2026-12-30",
-  "130805904": "2026-12-30",
-  "130838001": "2026-12-30",
-  "130838415": "2026-12-30",
-  "131148085": "2026-12-30"
+  "129850881": "2026-12-31",
+  "129910168": "2026-12-31",
+  "130200875": "2026-12-31",
+  "130716714": "2026-12-31",
+  "130805904": "2026-12-31",
+  "130838001": "2026-12-31",
+  "130838415": "2026-12-31",
+  "131148085": "2026-12-31"
  }
 }
